@@ -2253,5 +2253,23 @@
       "https://statistik.admin.ch/de/news/2026-0482"
     ],
     "file": "days/2026-11-28.html"
+  },
+  {
+    "date": "2026-11-29",
+    "title": "Beschäftigung wächst auf Jahressicht, schrumpft aber im Quartal",
+    "lead": "Im 3. Quartal 2026 gab es in der Schweiz 5,684 Millionen Stellen, 67 800 mehr als vor einem Jahr (+1,2 %). Saisonbereinigt sank die Zahl gegenüber dem Vorquartal um 19 800 Stellen (−0,3 %).",
+    "category": "Wirtschaft",
+    "keywords": [
+      "beschäftigung",
+      "arbeitsmarkt",
+      "stellen",
+      "dienstleistungen",
+      "3. quartal"
+    ],
+    "chartType": "bar",
+    "sourceUrls": [
+      "https://www.bfs.admin.ch/de/newnsb/X83dUsjjR4Lp"
+    ],
+    "file": "days/2026-11-29.html"
   }
 ]
