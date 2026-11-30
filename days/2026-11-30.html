@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Höhere Berufsbildung: Zufriedenheit und Nutzen</title>
+<style>
+  body{margin:0;padding:16px;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:transparent;color:inherit}
+  h1{font-size:1.4rem;line-height:1.25;margin:0 0 8px}
+  p.lead{margin:0 0 16px;font-size:1rem;line-height:1.45}
+  .src{margin-top:12px;font-size:.8rem;opacity:.8}
+  .src a{color:inherit}
+  .fallback{font-size:.85rem;opacity:.85;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/recharts@2/umd/Recharts.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+<script type="text/babel">
+/** @jsx React.createElement */
+/** @jsxFrag React.Fragment */
+const { RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Tooltip, Legend, ResponsiveContainer } = Recharts;
+
+// Source: BFS Medienmitteilung 30.11.2026 (Befragung Absolventinnen/Absolventen höhere Berufsbildung, 2024)
+const data = [
+  { m: "Würde Ausbildung erneut wählen", HF: 85, EF: 90, ED: 91 },
+  { m: "Mehr Verantwortung", HF: 59, EF: 46, ED: 53 },
+  { m: "Anspruchsvollere Aufgaben", HF: 56, EF: 41, ED: 47 },
+  { m: "Arbeitgeber beteiligt sich an Kosten", HF: 36, EF: 44, ED: 46 },
+];
+const fmt = (v) => v + " %";
+
+function App() {
+  return (
+    <div>
+      <h1>Höhere Berufsbildung: Fast alle zufrieden, der Nutzen unterscheidet sich</h1>
+      <p className="lead">85 % bis 91 % der Absolventinnen und Absolventen würden ihre Ausbildung erneut wählen. Bei Verantwortung und Aufgaben profitieren HF-Abschlüsse am stärksten, bei der Kostenbeteiligung des Arbeitgebers liegen EF und ED vorn.</p>
+      <div role="img" aria-label="Radardiagramm in Prozent für HF, EF und ED: erneut wählen 85, 90, 91; mehr Verantwortung 59, 46, 53; anspruchsvollere Aufgaben 56, 41, 47; Arbeitgeber beteiligt sich an Kosten 36, 44, 46.">
+        <ResponsiveContainer width="100%" height={420}>
+          <RadarChart data={data} outerRadius="70%">
+            <PolarGrid stroke="#888" strokeOpacity={0.4} />
+            <PolarAngleAxis dataKey="m" tick={{ fill: "currentColor", fontSize: 12 }} />
+            <PolarRadiusAxis angle={90} domain={[0, 100]} tickFormatter={fmt} tick={{ fill: "currentColor", fontSize: 10 }} />
+            <Radar name="Höhere Fachschule (HF)" dataKey="HF" stroke="#2a6fbb" fill="#2a6fbb" fillOpacity={0.15} />
+            <Radar name="Berufsprüfung (EF)" dataKey="EF" stroke="#e08a1e" fill="#e08a1e" fillOpacity={0.15} />
+            <Radar name="Höhere Fachprüfung (ED)" dataKey="ED" stroke="#2a9d6f" fill="#2a9d6f" fillOpacity={0.15} />
+            <Tooltip formatter={(v) => fmt(v)} contentStyle={{ background: "#fff", color: "#111" }} />
+            <Legend />
+          </RadarChart>
+        </ResponsiveContainer>
+      </div>
+      <div className="fallback">Kernzahlen (HF / EF / ED): erneut wählen 85 / 90 / 91 %; mehr Verantwortung 59 / 46 / 53 %; anspruchsvollere Aufgaben 56 / 41 / 47 %; Arbeitgeber beteiligt sich an Kosten 36 / 44 / 46 %. Verantwortung und Aufgaben: ein Jahr nach Abschluss.</div>
+      <div className="src">Quelle: <a href="https://www.bfs.admin.ch/de/newnsb/Z1w9XGIjIu-d" target="_blank" rel="noopener noreferrer">Bundesamt für Statistik, Medienmitteilung vom 30.11.2026</a> (Befragung 2024; <a href="https://statistik.admin.ch/de/news/2026-0082" target="_blank" rel="noopener noreferrer">statistik.admin.ch</a>). Abgerufen am 30.11.2026.</div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
