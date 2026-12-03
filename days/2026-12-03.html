@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schienenanteil im Güterverkehr 2025 so tief wie noch nie</title>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/prop-types@15/prop-types.min.js"></script>
+<script src="https://unpkg.com/recharts@2/umd/Recharts.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+<style>
+  body{margin:0;padding:16px;font-family:system-ui,sans-serif;background:transparent;color:inherit}
+  h1{font-size:1.4rem;margin:0 0 8px}
+  p.lead{margin:0 0 16px;line-height:1.45}
+  .src{font-size:.8rem;margin-top:12px;opacity:.85}
+  a{color:inherit}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+/** @jsx React.createElement */
+/** @jsxFrag React.Fragment */
+const {BarChart,Bar,XAxis,YAxis,CartesianGrid,Tooltip,ResponsiveContainer,Cell,ReferenceLine,LabelList} = Recharts;
+const data = [
+  {name:"Strasse (gesamt)", v:2.7, k:"road"},
+  {name:"Schiene (gesamt)", v:-5.5, k:"rail"},
+  {name:"Schiene: Binnenverkehr", v:0.3, k:"rail"},
+  {name:"Schiene: Import", v:1.0, k:"rail"},
+  {name:"Schiene: Export", v:7.9, k:"rail"},
+  {name:"Schiene: Transit", v:-8.7, k:"rail"}
+];
+const col = {road:"#E69F00", rail:"#0072B2"};
+const fmt = v => (v>0?"+":"")+v.toString().replace(".",",")+" %";
+function App(){
+  return (
+    <div>
+      <h1>Schienenanteil im Güterverkehr 2025 so tief wie noch nie</h1>
+      <p className="lead">Der Anteil der Schiene am Schweizer Landverkehr sank 2025 um 2 Prozentpunkte auf 35 Prozent. Schuld ist vor allem der Transit: Er brach um 8,7 Prozent ein, während die Strasse zulegte.</p>
+      <div role="img" aria-label="Balkendiagramm: Veränderung der Verkehrsleistung im Güterverkehr 2025 gegenüber 2024 in Prozent. Strasse plus 2,7, Schiene gesamt minus 5,5, Transit minus 8,7, Export plus 7,9, Import plus 1,0, Binnenverkehr plus 0,3." style={{width:"100%",height:340}}>
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={data} layout="vertical" margin={{top:5,right:50,left:10,bottom:20}}>
+            <CartesianGrid strokeDasharray="3 3" opacity={0.3}/>
+            <XAxis type="number" domain={[-10,10]} tickFormatter={v=>v+" %"} stroke="currentColor" label={{value:"Veränderung der Tonnenkilometer 2025 gegenüber 2024",position:"insideBottom",offset:-12,fill:"currentColor",fontSize:12}}/>
+            <YAxis type="category" dataKey="name" width={150} stroke="currentColor" tick={{fontSize:12}}/>
+            <Tooltip formatter={v=>fmt(v)} contentStyle={{color:"#222"}}/>
+            <ReferenceLine x={0} stroke="currentColor"/>
+            <Bar dataKey="v" name="Veränderung">
+              {data.map((d,i)=><Cell key={i} fill={col[d.k]}/>)}
+              <LabelList dataKey="v" position="right" formatter={fmt} fill="currentColor" fontSize={12}/>
+            </Bar>
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+      <p style={{fontSize:".85rem"}}><span style={{color:col.road}}>■</span> Strasse &nbsp; <span style={{color:col.rail}}>■</span> Schiene</p>
+      <p style={{fontSize:".85rem"}}>Kennzahlen 2025: Strasse 16,9 Mrd. tkm, Schiene 9,1 Mrd. tkm, total 26,0 Mrd. tkm (−0,4 %). EU-27-Schienenanteil 2024: 18 %.</p>
+      <p className="src">Quelle: <a href="https://statistik.admin.ch/de/news/2026-0328" target="_blank" rel="noopener">Bundesamt für Statistik (BFS), Güterverkehr 2025</a> (Medienmitteilung vom 26.11.2026), abgerufen am 03.12.2026. Ergänzend: <a href="https://www.bfs.admin.ch/de/newnsb/Du6Jes6gQfon" target="_blank" rel="noopener">BFS-Mitteilung</a>.</p>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>

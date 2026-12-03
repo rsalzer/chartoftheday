@@ -2307,5 +2307,24 @@
       "https://www.bfs.admin.ch/de/newnsb/MMadk29ey8pJ"
     ],
     "file": "days/2026-12-01.html"
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Schienenanteil im Güterverkehr 2025 so tief wie noch nie",
+    "lead": "Der Anteil der Schiene am Schweizer Landverkehr sank 2025 um 2 Prozentpunkte auf 35 Prozent. Schuld ist vor allem der Transit: Er brach um 8,7 Prozent ein, während die Strasse zulegte.",
+    "category": "Wirtschaft",
+    "keywords": [
+      "güterverkehr",
+      "schiene",
+      "strasse",
+      "transit",
+      "modalsplit"
+    ],
+    "chartType": "bar",
+    "sourceUrls": [
+      "https://statistik.admin.ch/de/news/2026-0328",
+      "https://www.bfs.admin.ch/de/newnsb/Du6Jes6gQfon"
+    ],
+    "file": "days/2026-12-03.html"
   }
 ]
