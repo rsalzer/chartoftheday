@@ -2326,5 +2326,23 @@
       "https://www.bfs.admin.ch/de/newnsb/Du6Jes6gQfon"
     ],
     "file": "days/2026-12-03.html"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Streaming in der Schweiz: Neun von zehn Abrufen sind Serienepisoden",
+    "lead": "Auf Abonnement-Plattformen entfielen 2025 rund 87 Prozent der Abrufe auf Serienepisoden und 13 Prozent auf Filme. Die Filmabrufe sanken gegenüber 2024 um 7 Prozent.",
+    "category": "Kultur",
+    "keywords": [
+      "streaming",
+      "vod",
+      "serien",
+      "filme",
+      "mediennutzung"
+    ],
+    "chartType": "donut",
+    "sourceUrls": [
+      "https://www.bfs.admin.ch/de/newnsb/lZeyO76TUZh5"
+    ],
+    "file": "days/2026-12-04.html"
   }
 ]
