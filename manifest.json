@@ -2344,5 +2344,22 @@
       "https://www.bfs.admin.ch/de/newnsb/lZeyO76TUZh5"
     ],
     "file": "days/2026-12-04.html"
+  },
+  {
+    "date": "2026-12-05",
+    "title": "Spitex: Gewinnorientierte Anbieter wachsen am stärksten",
+    "lead": "Die Spitex-Pflegestunden stiegen 2025 auf den Rekordwert von 29,6 Millionen (+15,3 %). Bei gewinnorientierten Firmen legten die Stunden um 37,6 % zu, bei Non-Profit-Organisationen nur um 2,8 %.",
+    "category": "Gesundheit",
+    "keywords": [
+      "spitex",
+      "pflege",
+      "gewinnorientierte anbieter",
+      "pflegestunden"
+    ],
+    "chartType": "dumbbell",
+    "sourceUrls": [
+      "https://www.bfs.admin.ch/de/newnsb/xsLqZQ654tIy"
+    ],
+    "file": "days/2026-12-05.html"
   }
 ]

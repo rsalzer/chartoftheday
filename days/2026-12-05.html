@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spitex: Gewinnorientierte Anbieter wachsen am stärksten</title>
+<style>body{margin:0;padding:16px;font-family:system-ui,sans-serif;background:transparent;color:CanvasText}
+h1{font-size:1.4rem;margin:0 0 8px}p{margin:0 0 12px;line-height:1.4}.src{font-size:.8rem;opacity:.8;margin-top:8px}a{color:inherit}</style>
+<script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prop-types@15/prop-types.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/recharts@2/umd/Recharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7/babel.min.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+/** @jsx React.createElement */
+/** @jsxFrag React.Fragment */
+const {ScatterChart,Scatter,XAxis,YAxis,CartesianGrid,Tooltip,Legend,ResponsiveContainer}=Recharts;
+// Growth 2025 vs 2024 in %, as reported by BFS
+const rows=[
+  {y:3,name:"Gewinnorientierte Firmen",hours:37.6,providers:24.4},
+  {y:2,name:"Selbstständige Pflegefachpersonen",hours:10.8,providers:9.5},
+  {y:1,name:"Non-Profit-Organisationen",hours:2.8,providers:0.8}
+];
+const C1="#2a78c8",C2="#e8833a";
+const hoursPts=rows.map(r=>({x:r.hours,y:r.y,name:r.name}));
+const provPts=rows.map(r=>({x:r.providers,y:r.y,name:r.name}));
+const tick=v=>(rows.find(r=>r.y===v)||{}).name||"";
+const Tip=({active,payload})=>{
+  if(!active||!payload||!payload.length)return null;
+  const p=payload[0].payload;const r=rows.find(r=>r.name===p.name);
+  return (<div style={{background:"Canvas",color:"CanvasText",border:"1px solid #8888",padding:"6px 10px",fontSize:".85rem"}}>
+    <b>{r.name}</b><br/>Pflegestunden: +{r.hours} %<br/>Anzahl Anbieter: +{r.providers} %</div>);
+};
+function App(){
+  return (<div>
+    <h1>Spitex: Gewinnorientierte Anbieter wachsen am stärksten</h1>
+    <p>Die Spitex-Pflegestunden stiegen 2025 auf den Rekordwert von 29,6 Millionen (+15,3 %). Bei gewinnorientierten Firmen legten die Stunden um 37,6 % zu, bei Non-Profit-Organisationen nur um 2,8 %.</p>
+    <div role="img" aria-label="Punktdiagramm: Wachstum 2025 gegenüber 2024 in Prozent nach Spitex-Anbietertyp, Pflegestunden und Anzahl Anbieter. Gewinnorientierte Firmen +37,6 und +24,4; Selbstständige +10,8 und +9,5; Non-Profit +2,8 und +0,8" style={{height:320}}>
+      <ResponsiveContainer width="100%" height="100%"><ScatterChart margin={{top:10,right:20,bottom:20,left:10}}>
+        <CartesianGrid strokeDasharray="3 3" opacity={0.4}/>
+        <XAxis type="number" dataKey="x" domain={[0,40]} unit=" %" name="Wachstum" label={{value:"Veränderung 2025 gegenüber 2024",position:"insideBottom",offset:-10,fontSize:12}}/>
+        <YAxis type="number" dataKey="y" domain={[0.5,3.5]} ticks={[1,2,3]} tickFormatter={tick} width={150} tick={{fontSize:12}}/>
+        <Tooltip content={<Tip/>}/>
+        <Legend verticalAlign="top"/>
+        {rows.map(r=>(<Scatter key={r.name} legendType="none" data={[{x:r.providers,y:r.y,name:r.name},{x:r.hours,y:r.y,name:r.name}]} line={{stroke:"#888",strokeWidth:2}} shape={()=>null} isAnimationActive={false}/>))}
+        <Scatter name="Anzahl Anbieter" data={provPts} fill={C2} isAnimationActive={false}/>
+        <Scatter name="Pflegestunden" data={hoursPts} fill={C1} isAnimationActive={false}/>
+      </ScatterChart></ResponsiveContainer>
+    </div>
+    <p style={{fontSize:".9rem"}}>Kennzahlen 2025 (Veränderung zu 2024): Gewinnorientierte Firmen 12,2 Mio. Stunden (+37,6 %), 1050 Anbieter (+24,4 %); Non-Profit 15,5 Mio. (+2,8 %), 610 Anbieter (+0,8 %); Selbstständige 1,9 Mio. (+10,8 %), 1953 Anbieter (+9,5 %).</p>
+    <div className="src">Quelle: <a href="https://www.bfs.admin.ch/de/newnsb/xsLqZQ654tIy" target="_blank" rel="noopener">Bundesamt für Statistik, «Spitalambulante Versorgung und Spitex-Dienste erreichen 2025 Rekordwerte»</a>, Stand: 5. Dezember 2026.</div>
+  </div>);
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script></body></html>
