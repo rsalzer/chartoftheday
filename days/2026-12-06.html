@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stromerzeugung Deutschland Q3 2026</title>
+<style>body{margin:0;padding:16px;font-family:system-ui,sans-serif;background:transparent;color:CanvasText}
+h1{font-size:1.4rem;margin:0 0 8px}p{margin:0 0 12px;line-height:1.4}.src{font-size:.8rem;opacity:.8;margin-top:8px}.fb{font-size:.85rem;opacity:.85}a{color:inherit}</style>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/prop-types@15/prop-types.min.js"></script>
+<script src="https://unpkg.com/recharts@2/umd/Recharts.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+/** @jsx React.createElement */
+/** @jsxFrag React.Fragment */
+const {BarChart,Bar,XAxis,YAxis,CartesianGrid,Tooltip,ResponsiveContainer,Cell,LabelList,ReferenceLine}=Recharts;
+// Source: Destatis Pressemitteilung Nr. 421 vom 4.12.2026 (vorläufige Werte)
+const data=[
+{name:"Solar",change:19.9,share:26.4},
+{name:"Kohle",change:15.8,share:21.3},
+{name:"Wind",change:16.6,share:28.3},
+{name:"Biogas",change:-5.2,share:5.6},
+{name:"Erdgas",change:-6.7,share:10.0},
+{name:"Wasserkraft",change:-29.3,share:2.5}
+].sort((a,b)=>b.change-a.change);
+const col=v=>v>=0?"#2a7ab0":"#d1672a";
+function App(){
+return (<div>
+<h1>Strom in Deutschland: Sonne und Wind legen zu, Wasserkraft bricht ein</h1>
+<p>Im 3. Quartal 2026 stieg die Stromerzeugung gegenüber dem Vorjahresquartal um 10,5 % auf 109,1 Mrd. kWh. Erneuerbare erreichten mit 65,4 % einen Rekordanteil für ein drittes Quartal, auch die Kohleverstromung nahm aber um 15,8 % zu.</p>
+<div role="img" aria-label="Balkendiagramm: Veränderung der Stromerzeugung nach Energieträger im 3. Quartal 2026 gegenüber Vorjahr. Solar plus 19,9 Prozent, Wind plus 16,6, Kohle plus 15,8, Biogas minus 5,2, Erdgas minus 6,7, Wasserkraft minus 29,3." style={{height:340}}>
+<ResponsiveContainer width="100%" height="100%">
+<BarChart data={data} layout="vertical" margin={{left:10,right:50,top:5,bottom:20}}>
+<CartesianGrid strokeDasharray="3 3" opacity={.3}/>
+<XAxis type="number" domain={[-35,25]} tickFormatter={v=>v+" %"} label={{value:"Veränderung gegenüber Q3 2025 (%)",position:"bottom",fill:"currentColor",fontSize:12}} stroke="currentColor"/>
+<YAxis type="category" dataKey="name" width={90} stroke="currentColor"/>
+<ReferenceLine x={0} stroke="currentColor"/>
+<Tooltip formatter={(v,n,p)=>[(v>0?"+":"")+String(v).replace(".",",")+" % (Anteil: "+String(p.payload.share).replace(".",",")+" %)","Veränderung"]}/>
+<Bar dataKey="change">
+{data.map((d,i)=><Cell key={i} fill={col(d.change)}/>)}
+<LabelList dataKey="change" position="right" formatter={v=>(v>0?"+":"")+String(v).replace(".",",")+" %"} fill="currentColor" fontSize={12}/>
+</Bar>
+</BarChart>
+</ResponsiveContainer></div>
+<p className="fb">Kurz: Solar +19,9 %, Wind +16,6 %, Kohle +15,8 %, Biogas −5,2 %, Erdgas −6,7 %, Wasserkraft −29,3 % (Dürre). Nettostromexporteur: Export 16,1 Mrd. kWh, Import 14,9 Mrd. kWh.</p>
+<p className="src">Quelle: <a href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_421_43312.html" target="_blank" rel="noopener">Statistisches Bundesamt (Destatis), Pressemitteilung Nr. 421 vom 4. Dezember 2026</a>, vorläufige Werte. Stand: 6. Dezember 2026.</p>
+</div>);}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script></body></html>

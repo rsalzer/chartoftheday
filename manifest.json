@@ -2361,5 +2361,23 @@
       "https://www.bfs.admin.ch/de/newnsb/xsLqZQ654tIy"
     ],
     "file": "days/2026-12-05.html"
+  },
+  {
+    "date": "2026-12-06",
+    "title": "Strom in Deutschland: Sonne und Wind legen zu, Wasserkraft bricht ein",
+    "lead": "Im 3. Quartal 2026 stieg die Stromerzeugung in Deutschland um 10,5 % auf 109,1 Mrd. kWh; Erneuerbare erreichten 65,4 %, doch auch die Kohleverstromung wuchs um 15,8 %.",
+    "category": "Klima",
+    "keywords": [
+      "stromerzeugung",
+      "erneuerbare",
+      "kohle",
+      "deutschland",
+      "wasserkraft"
+    ],
+    "chartType": "bar",
+    "sourceUrls": [
+      "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_421_43312.html"
+    ],
+    "file": "days/2026-12-06.html"
   }
 ]
