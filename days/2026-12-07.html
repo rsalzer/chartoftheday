@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Umzüge auf Zehnjahrestief: Wohin zieht die Schweiz?</title>
+<style>body{margin:0;padding:16px;font-family:system-ui,sans-serif;background:transparent;color:CanvasText}
+h1{font-size:1.4rem;margin:0 0 8px}p{margin:0 0 12px;line-height:1.4}.src{font-size:.8rem;opacity:.8;margin-top:8px}a{color:inherit}</style>
+<script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prop-types@15/prop-types.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/recharts@2/umd/Recharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7/babel.min.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+/** @jsx React.createElement */
+/** @jsxFrag React.Fragment */
+const {BarChart,Bar,XAxis,YAxis,Tooltip,Legend,ResponsiveContainer,LabelList}=Recharts;
+// Destinations of all moves 2025, share in % (BFS)
+const data=[{name:"Umzüge 2025",gleiche:36,kanton:35,andere:16,ausland:13}];
+const segs=[
+  {k:"gleiche",n:"Gleiche Gemeinde",c:"#2a78c8"},
+  {k:"kanton",n:"Andere Gemeinde, gleicher Kanton",c:"#e8833a"},
+  {k:"andere",n:"Anderer Kanton",c:"#3a9d6e"},
+  {k:"ausland",n:"Ins Ausland",c:"#8a63c7"}
+];
+const Tip=({active,payload})=>{
+  if(!active||!payload||!payload.length)return null;
+  return (<div style={{background:"Canvas",color:"CanvasText",border:"1px solid #8888",padding:"6px 10px",fontSize:".85rem"}}>
+    {payload.map(p=>(<div key={p.dataKey}>{p.name}: {p.value} %</div>))}</div>);
+};
+function App(){
+  return (<div>
+    <h1>Umzüge auf Zehnjahrestief: Wohin zieht die Schweiz?</h1>
+    <p>2025 zogen 9,1 % der Bevölkerung um, so wenig wie seit zehn Jahren nicht mehr (2024: 9,3 %). Gut jeder dritte Umzug blieb innerhalb der gleichen Gemeinde, nur 16 % führten über die Kantonsgrenze.</p>
+    <div role="img" aria-label="Gestapeltes Balkendiagramm: Ziel aller Umzüge 2025 in Prozent. Gleiche Gemeinde 36, andere Gemeinde im gleichen Kanton 35, anderer Kanton 16, Ausland 13" style={{height:200}}>
+      <ResponsiveContainer width="100%" height="100%"><BarChart layout="vertical" data={data} margin={{top:10,right:20,bottom:10,left:10}}>
+        <XAxis type="number" domain={[0,100]} unit=" %" tick={{fontSize:12}}/>
+        <YAxis type="category" dataKey="name" hide/>
+        <Tooltip content={<Tip/>}/>
+        <Legend verticalAlign="bottom" wrapperStyle={{fontSize:12}}/>
+        {segs.map(s=>(<Bar key={s.k} dataKey={s.k} name={s.n} stackId="a" fill={s.c} isAnimationActive={false}><LabelList dataKey={s.k} position="center" formatter={v=>v+" %"} fill="#fff" fontSize={13}/></Bar>))}
+      </BarChart></ResponsiveContainer>
+    </div>
+    <p style={{fontSize:".9rem"}}>Kennzahlen: rund 692 000 Umziehende 2025 gegenüber 769 000 im Jahr 2020 (über 10 % weniger); durchschnittliche Umzugsdistanz 13,5 km; Zürich 13,0 % und Basel-Stadt 10,7 % am mobilsten, Uri und Nidwalden mit je 6,9 % am wenigsten.</p>
+    <div className="src">Quelle: <a href="https://www.bfs.admin.ch/de/newnsb/tq7RzBX2ciQl" target="_blank" rel="noopener">Bundesamt für Statistik, «2025 erreichten die Umzüge den tiefsten Stand der letzten zehn Jahre»</a>, Stand: 7. Dezember 2026.</div>
+  </div>);
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script></body></html>

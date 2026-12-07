@@ -2379,5 +2379,22 @@
       "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_421_43312.html"
     ],
     "file": "days/2026-12-06.html"
+  },
+  {
+    "date": "2026-12-07",
+    "title": "Umzüge auf Zehnjahrestief: Wohin zieht die Schweiz?",
+    "lead": "2025 zogen 9,1 % der Bevölkerung um, so wenig wie seit zehn Jahren nicht mehr. Gut jeder dritte Umzug blieb innerhalb der gleichen Gemeinde, nur 16 % führten über die Kantonsgrenze.",
+    "category": "Gesellschaft",
+    "keywords": [
+      "umzüge",
+      "mobilität",
+      "wohnen",
+      "bevölkerung"
+    ],
+    "chartType": "stackedBar",
+    "sourceUrls": [
+      "https://www.bfs.admin.ch/de/newnsb/tq7RzBX2ciQl"
+    ],
+    "file": "days/2026-12-07.html"
   }
 ]
