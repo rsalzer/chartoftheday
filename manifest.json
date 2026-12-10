@@ -2414,5 +2414,23 @@
       "https://www.admin.ch/de/newnsb/lq0JQQiEl1l5"
     ],
     "file": "days/2026-12-09.html"
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Kulturausgaben: Gemeinden und Kulturerbe legen zu, Film und Bund kürzen",
+    "lead": "Die öffentliche Hand gab 2024 insgesamt 3,356 Milliarden Franken für Kultur aus, nominal 5,0 % mehr als 2023. Das Plus kommt von den Gemeinden; der Bund gab leicht weniger aus.",
+    "category": "Kultur",
+    "keywords": [
+      "kulturausgaben",
+      "kulturfinanzierung",
+      "gemeinden",
+      "kulturerbe",
+      "film"
+    ],
+    "chartType": "dotPlot",
+    "sourceUrls": [
+      "https://www.bfs.admin.ch/de/newnsb/jAhjzc2NvjHG"
+    ],
+    "file": "days/2026-12-10.html"
   }
 ]

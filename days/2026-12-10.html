@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kulturausgaben: Gemeinden und Kulturerbe legen zu, Film und Bund kürzen</title>
+<style>body{margin:0;padding:16px;font-family:system-ui,sans-serif;background:transparent;color:CanvasText}
+h1{font-size:1.4rem;margin:0 0 8px}p{margin:0 0 12px;line-height:1.4}.src{font-size:.8rem;opacity:.8;margin-top:8px}a{color:inherit}</style>
+<script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prop-types@15/prop-types.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/recharts@2/umd/Recharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7/babel.min.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+/** @jsx React.createElement */
+/** @jsxFrag React.Fragment */
+const {ScatterChart,Scatter,XAxis,YAxis,Tooltip,ResponsiveContainer,ReferenceLine,Cell,LabelList}=Recharts;
+// Nominal change 2024 vs. 2023 in %, public culture spending (BFS). Film: source says "nearly -10%" (rounded).
+const data=[
+  {name:"Gemeinden",v:7.5,g:"Staatsebene",lab:"+7,5 %"},
+  {name:"Kantone",v:3.4,g:"Staatsebene",lab:"+3,4 %"},
+  {name:"Bund",v:-0.6,g:"Staatsebene",lab:"−0,6 %"},
+  {name:"Kulturerbe",v:12.4,g:"Bereich",lab:"+12,4 %"},
+  {name:"Museen, bildende Kunst",v:4.3,g:"Bereich",lab:"+4,3 %"},
+  {name:"Film und Kino",v:-10,g:"Bereich",lab:"knapp −10 %",approx:true},
+  {name:"Alle Ebenen zusammen",v:5.0,g:"Total",lab:"+5,0 %"}
+];
+const col={Staatsebene:"#2a78c8",Bereich:"#c8662a",Total:"#888888"};
+const Tip=({active,payload})=>{
+  if(!active||!payload||!payload.length)return null;
+  const d=payload[0].payload;
+  return (<div style={{background:"Canvas",color:"CanvasText",border:"1px solid #8888",padding:"6px 10px",fontSize:".85rem"}}>
+    <div><b>{d.name}</b></div><div>Veränderung 2024 zu 2023: {d.lab}</div></div>);
+};
+function App(){
+  return (<div>
+    <h1>Kulturausgaben: Gemeinden und Kulturerbe legen zu, Film und Bund kürzen</h1>
+    <p>Die öffentliche Hand gab 2024 insgesamt 3,356 Milliarden Franken für Kultur aus, nominal 5,0 % mehr als 2023 (0,39 % des BIP). Das Plus kommt von den Gemeinden; der Bund gab leicht weniger aus.</p>
+    <div role="img" aria-label="Punktdiagramm: Veränderung der öffentlichen Kulturausgaben 2024 gegenüber 2023 in Prozent. Gemeinden plus 7,5, Kantone plus 3,4, Bund minus 0,6; Kulturerbe plus 12,4, Museen und bildende Kunst plus 4,3, Film und Kino knapp minus 10; alle Ebenen zusammen plus 5,0" style={{height:320}}>
+      <ResponsiveContainer width="100%" height="100%"><ScatterChart margin={{top:10,right:70,bottom:10,left:10}}>
+        <XAxis type="number" dataKey="v" domain={[-12,14]} ticks={[-10,-5,0,5,10]} unit=" %" tick={{fontSize:12}}/>
+        <YAxis type="category" dataKey="name" width={160} tick={{fontSize:12}} allowDuplicatedCategory={false}/>
+        <ReferenceLine x={0} stroke="#888"/>
+        <Tooltip content={<Tip/>}/>
+        <Scatter data={data} isAnimationActive={false}>
+          {data.map((d,i)=><Cell key={i} fill={col[d.g]}/>)}
+          <LabelList dataKey="lab" position="right" fill="currentColor" fontSize={12}/>
+        </Scatter>
+      </ScatterChart></ResponsiveContainer>
+    </div>
+    <p style={{fontSize:".9rem"}}>Blau: Staatsebenen, Orange: Kulturbereiche (alle Ebenen), Grau: Total. Veränderungen nominal. Für Film und Kino nennt das BFS «knapp −10 %», der Punkt ist deshalb gerundet bei −10 %. Zahlen: Gemeinden +7,5 %, Kantone +3,4 %, Bund −0,6 %; Kulturerbe +12,4 %, Museen und bildende Kunst +4,3 %; Total 3,356 Mrd. Franken (+5,0 %).</p>
+    <div className="src">Quelle: <a href="https://www.bfs.admin.ch/de/newnsb/jAhjzc2NvjHG" target="_blank" rel="noopener">BFS, «Die öffentlichen Kulturausgaben sind 2024 um 5% gestiegen»</a> (7. Dezember 2026), Stand: 10. Dezember 2026.</div>
+  </div>);
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script></body></html>
