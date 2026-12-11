@@ -2432,5 +2432,23 @@
       "https://www.bfs.admin.ch/de/newnsb/jAhjzc2NvjHG"
     ],
     "file": "days/2026-12-10.html"
+  },
+  {
+    "date": "2026-12-11",
+    "title": "Güterverkehr: Schienenanteil sinkt auf Rekordtief von 35 Prozent",
+    "lead": "2025 fiel der Anteil der Schiene am Landverkehr erstmals unter 36 % auf 35 %. Die Schiene verlor 5,5 % Verkehrsleistung, vor allem im Transit; die Strasse legte um 2,7 % zu.",
+    "category": "Gesellschaft",
+    "keywords": [
+      "güterverkehr",
+      "schiene",
+      "strasse",
+      "modal split",
+      "transit"
+    ],
+    "chartType": "lollipop",
+    "sourceUrls": [
+      "https://www.bfs.admin.ch/de/newnsb/Du6Jes6gQfon"
+    ],
+    "file": "days/2026-12-11.html"
   }
 ]
