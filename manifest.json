@@ -2450,5 +2450,23 @@
       "https://www.bfs.admin.ch/de/newnsb/Du6Jes6gQfon"
     ],
     "file": "days/2026-12-11.html"
+  },
+  {
+    "date": "2026-12-13",
+    "title": "Firmenpleiten: Transportbranche am stärksten betroffen",
+    "lead": "In Deutschland wurden von Januar bis September 2026 19452 Unternehmensinsolvenzen beantragt (+7,3 %). Im Verkehrsgewerbe kommen auf 10000 Firmen fast doppelt so viele Fälle wie im Durchschnitt.",
+    "category": "Wirtschaft",
+    "keywords": [
+      "insolvenzen",
+      "unternehmen",
+      "deutschland",
+      "destatis",
+      "gastgewerbe"
+    ],
+    "chartType": "bar",
+    "sourceUrls": [
+      "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_435_52411.html"
+    ],
+    "file": "days/2026-12-13.html"
   }
 ]
