@@ -2468,5 +2468,23 @@
       "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_435_52411.html"
     ],
     "file": "days/2026-12-13.html"
+  },
+  {
+    "date": "2026-12-16",
+    "title": "Arbeitsmarkt: Offene Stellen wachsen schneller als die Arbeitslosigkeit",
+    "lead": "Im Oktober 2026 waren 141015 Personen arbeitslos (Quote 3,0 %), 4,3 % mehr als vor einem Jahr. Die gemeldeten offenen Stellen stiegen um 15,6 % auf 40462.",
+    "category": "Wirtschaft",
+    "keywords": [
+      "arbeitslosigkeit",
+      "arbeitsmarkt",
+      "seco",
+      "offene stellen",
+      "schweiz"
+    ],
+    "chartType": "bar",
+    "sourceUrls": [
+      "https://www.admin.ch/de/newnsb/UuA5YIwSJ2xh"
+    ],
+    "file": "days/2026-12-16.html"
   }
 ]
