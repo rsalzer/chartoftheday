@@ -1,41 +1,65 @@
 <!DOCTYPE html>
-<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arbeitsmarkt: Offene Stellen wachsen schneller als die Arbeitslosigkeit</title>
-<style>body{margin:0;padding:16px;font-family:system-ui,sans-serif;background:transparent;color:inherit}
-h1{font-size:1.4rem;margin:0 0 8px}p.lead{margin:0 0 16px;line-height:1.45}
-.src{font-size:.8rem;margin-top:12px;opacity:.8}.fb{font-size:.85rem;margin-top:8px}a{color:inherit}</style>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>November 2026: Erstmals ein Monat über 2 Grad</title>
 <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
 <script src="https://unpkg.com/prop-types@15/prop-types.min.js"></script>
 <script src="https://unpkg.com/recharts@2/umd/Recharts.js"></script>
 <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
-</head><body><div id="root"></div>
+<style>
+body{margin:0;padding:16px;font-family:system-ui,sans-serif;background:transparent;color:inherit}
+h1{font-size:1.4rem;margin:0 0 8px}
+p{margin:0 0 12px;line-height:1.4}
+.src{font-size:.8rem;opacity:.8;margin-top:8px}
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="root"></div>
 <script type="text/babel">
 /** @jsx React.createElement */
 /** @jsxFrag React.Fragment */
-const {BarChart,Bar,XAxis,YAxis,CartesianGrid,Tooltip,ResponsiveContainer,LabelList,Cell}=Recharts;
+const {ScatterChart,Scatter,XAxis,YAxis,CartesianGrid,Tooltip,ReferenceLine,ResponsiveContainer,Cell,LabelList}=Recharts;
 const data=[
-{name:"Arbeitslose (gesamt)",v:4.3,abs:"141'015"},
-{name:"Jugendliche 15–24",v:1.5,abs:"13'667"},
-{name:"Ältere 50–64",v:4.7,abs:"38'721"},
-{name:"Stellensuchende",v:4.7,abs:"230'001"},
-{name:"Offene Stellen (RAV)",v:15.6,abs:"40'462"}];
-const col=n=>n.startsWith("Offene")?"#E69F00":"#0072B2";
-function App(){return(<div>
-<h1>Arbeitsmarkt: Offene Stellen wachsen schneller als die Arbeitslosigkeit</h1>
-<p className="lead">Im Oktober 2026 waren in der Schweiz 141'015 Personen arbeitslos (Quote 3,0 %), 4,3 % mehr als vor einem Jahr. Die bei den RAV gemeldeten offenen Stellen stiegen im gleichen Zeitraum um 15,6 % auf 40'462.</p>
-<div role="img" aria-label="Balkendiagramm: Veränderung gegenüber Vorjahr im Oktober 2026 in Prozent. Arbeitslose plus 4,3, Jugendliche plus 1,5, Ältere plus 4,7, Stellensuchende plus 4,7, offene Stellen plus 15,6." style={{height:340}}>
-<ResponsiveContainer width="100%" height="100%">
-<BarChart data={data} layout="vertical" margin={{left:10,right:50,top:5,bottom:20}}>
-<CartesianGrid strokeDasharray="3 3" opacity={0.3}/>
-<XAxis type="number" unit=" %" domain={[0,18]} label={{value:"Veränderung gegenüber Oktober 2025 (%)",position:"insideBottom",offset:-12}}/>
-<YAxis type="category" dataKey="name" width={150}/>
-<Tooltip formatter={(v,n,p)=>[v.toString().replace(".",",")+" % (Oktober 2026: "+p.payload.abs+")","Veränderung"]}/>
-<Bar dataKey="v">{data.map(d=><Cell key={d.name} fill={col(d.name)}/>)}
-<LabelList dataKey="v" position="right" formatter={v=>"+"+v.toString().replace(".",",")+" %"}/></Bar>
-</BarChart></ResponsiveContainer></div>
-<div className="fb">Kurzfassung: Arbeitslose +4,3 %, Jugendliche +1,5 %, 50–64-Jährige +4,7 %, Stellensuchende +4,7 %, offene Stellen +15,6 % (Oktober 2026 gegenüber Oktober 2025).</div>
-<div className="src">Quelle: <a href="https://www.admin.ch/de/newnsb/UuA5YIwSJ2xh" target="_blank" rel="noopener">SECO, «Die Lage auf dem Arbeitsmarkt Oktober 2026»</a> (Medienmitteilung vom 5. November 2026), abgerufen am 16. Dezember 2026. Nicht saisonbereinigte Werte; neuere Novemberdaten waren nicht aus der Primärquelle verifizierbar.</div>
-</div>)}
+ {y:5,name:"November 2026 (Monat)",v:2.05,c:"#E8590C"},
+ {y:4,name:"November 2023 (bisheriger Rekord-November)",v:1.75,c:"#4C78A8"},
+ {y:3,name:"Jahr 2024 (Rekordjahr)",v:1.60,c:"#4C78A8"},
+ {y:2,name:"Jahr 2023",v:1.48,c:"#4C78A8"},
+ {y:1,name:"Jahr 2025",v:1.47,c:"#4C78A8"}
+];
+const names=Object.fromEntries(data.map(d=>[d.y,d.name]));
+const fmt=v=>v.toFixed(2).replace(".",",")+" °C";
+const Tip=({active,payload})=>active&&payload&&payload.length?(
+ <div style={{background:"#fff",color:"#222",border:"1px solid #999",padding:6,fontSize:13}}>
+  <b>{payload[0].payload.name}</b><br/>{fmt(payload[0].payload.v)} über vorindustriell</div>):null;
+function App(){
+ return (<div>
+  <h1>Erstmals ein Monat mehr als 2 Grad über vorindustriellem Niveau</h1>
+  <p>Der November 2026 war laut Copernicus global 2,05 °C wärmer als 1850–1900 und übertraf den bisherigen Rekord-November (2023) um 0,30 °C. Zum Vergleich: Die Jahresmittel der Rekordjahre liegen bei 1,5–1,6 °C.</p>
+  <div role="img" aria-label="Punktdiagramm: Globale Temperaturabweichung gegenüber 1850–1900. November 2026 2,05 Grad, November 2023 1,75, Jahr 2024 1,60, Jahr 2023 1,48, Jahr 2025 1,47." style={{height:340}}>
+   <ResponsiveContainer width="100%" height="100%">
+    <ScatterChart margin={{top:10,right:50,bottom:20,left:10}}>
+     <CartesianGrid strokeDasharray="3 3" opacity={0.3}/>
+     <XAxis type="number" dataKey="v" domain={[1.3,2.2]} ticks={[1.4,1.6,1.8,2.0,2.2]} tickFormatter={v=>v.toFixed(1).replace(".",",")} label={{value:"Abweichung gegenüber 1850–1900 (°C)",position:"insideBottom",offset:-10,fill:"currentColor"}} tick={{fill:"currentColor"}}/>
+     <YAxis type="number" dataKey="y" domain={[0.5,5.5]} ticks={[1,2,3,4,5]} width={170} tickFormatter={y=>names[y]} tick={{fill:"currentColor",fontSize:11}}/>
+     <Tooltip content={<Tip/>}/>
+     <ReferenceLine x={1.5} stroke="currentColor" strokeDasharray="5 4" label={{value:"1,5 °C",fill:"currentColor",position:"top",fontSize:11}}/>
+     <ReferenceLine x={2.0} stroke="currentColor" strokeDasharray="5 4" label={{value:"2 °C",fill:"currentColor",position:"top",fontSize:11}}/>
+     <Scatter data={data}>
+      {data.map((d,i)=><Cell key={i} fill={d.c}/>)}
+      <LabelList dataKey="v" position="right" formatter={fmt} fill="currentColor" fontSize={12}/>
+     </Scatter>
+    </ScatterChart>
+   </ResponsiveContainer>
+  </div>
+  <p className="src" style={{opacity:.85}}>Kennzahlen: November 2026 2,05 °C; November 2023 1,75 °C; 2024 1,60 °C; 2023 1,48 °C; 2025 1,47 °C. Hinweis: Der Wert für November 2023 (2,05 − 0,30) und für 2023 (2025 plus 0,01) ist aus Copernicus-Angaben berechnet, nicht direkt ausgewiesen.</p>
+  <p className="src">Quellen: <a href="https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels" target="_blank" rel="noopener">Copernicus Climate Change Service, November 2026</a>; <a href="https://climate.copernicus.eu/copernicus-2025-was-third-hottest-year-record" target="_blank" rel="noopener">Copernicus, 2025 war drittwärmstes Jahr</a>. Stand: 16.12.2026.</p>
+ </div>);
+}
 ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
-</script></body></html>
+</script>
+</body>
+</html>

@@ -2471,19 +2471,20 @@
   },
   {
     "date": "2026-12-16",
-    "title": "Arbeitsmarkt: Offene Stellen wachsen schneller als die Arbeitslosigkeit",
-    "lead": "Im Oktober 2026 waren 141015 Personen arbeitslos (Quote 3,0 %), 4,3 % mehr als vor einem Jahr. Die gemeldeten offenen Stellen stiegen um 15,6 % auf 40462.",
-    "category": "Wirtschaft",
+    "title": "Erstmals ein Monat mehr als 2 Grad über vorindustriellem Niveau",
+    "lead": "Der November 2026 war laut Copernicus global 2,05 °C wärmer als 1850–1900 und übertraf den bisherigen Rekord-November um 0,30 °C.",
+    "category": "Klima",
     "keywords": [
-      "arbeitslosigkeit",
-      "arbeitsmarkt",
-      "seco",
-      "offene stellen",
-      "schweiz"
+      "copernicus",
+      "november-rekord",
+      "globaltemperatur",
+      "erderwärmung",
+      "2-grad"
     ],
-    "chartType": "bar",
+    "chartType": "dot",
     "sourceUrls": [
-      "https://www.admin.ch/de/newnsb/UuA5YIwSJ2xh"
+      "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+      "https://climate.copernicus.eu/copernicus-2025-was-third-hottest-year-record"
     ],
     "file": "days/2026-12-16.html"
   }
