@@ -2487,5 +2487,24 @@
       "https://climate.copernicus.eu/copernicus-2025-was-third-hottest-year-record"
     ],
     "file": "days/2026-12-16.html"
+  },
+  {
+    "date": "2026-12-17",
+    "title": "Teuerung in der Schweiz: Nationalbank erwartet knapp unter 1 Prozent",
+    "lead": "Die Jahresteuerung stieg von 0,8 Prozent im August auf 1,4 Prozent im November. Die SNB hat den Leitzins am 10. Dezember bei 0 Prozent belassen und rechnet für 2026 bis 2028 mit durchschnittlich 0,7 bis 0,9 Prozent.",
+    "category": "Wirtschaft",
+    "keywords": [
+      "snb",
+      "leitzins",
+      "teuerung",
+      "inflationsprognose",
+      "schweiz"
+    ],
+    "chartType": "bar",
+    "sourceUrls": [
+      "https://www.snb.ch/de/publications/communication/press-releases-restricted/pre_20261210",
+      "https://statistik.admin.ch/de/news/2026-0060"
+    ],
+    "file": "days/2026-12-17.html"
   }
 ]

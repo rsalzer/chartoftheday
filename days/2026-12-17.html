@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teuerung in der Schweiz: Nationalbank erwartet knapp unter 1 Prozent</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prop-types@15.8.1/prop-types.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/recharts@2/umd/Recharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7/babel.min.js"></script>
+<style>
+body{margin:0;padding:16px;font-family:system-ui,sans-serif;background:transparent;color:inherit}
+h1{font-size:1.4rem;margin:0 0 8px}
+p.lead{margin:0 0 12px;line-height:1.4}
+.src{font-size:.8rem;margin-top:10px;opacity:.85}
+.legend{font-size:.85rem;margin:4px 0}
+.legend span{display:inline-block;width:12px;height:12px;margin:0 4px 0 12px;vertical-align:middle}
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+/** @jsx React.createElement */
+/** @jsxFrag React.Fragment */
+const {BarChart,Bar,XAxis,YAxis,CartesianGrid,Tooltip,ResponsiveContainer,Cell,LabelList,ReferenceLine}=Recharts;
+const OBS="#2a78c4", FC="#e08a1e";
+const data=[
+ {name:"Aug 2026",v:0.8,t:"Beobachtet"},
+ {name:"Okt 2026",v:1.5,t:"Beobachtet"},
+ {name:"Nov 2026",v:1.4,t:"Beobachtet"},
+ {name:"Ø 2026",v:0.7,t:"Prognose SNB"},
+ {name:"Ø 2027",v:0.9,t:"Prognose SNB"},
+ {name:"Ø 2028",v:0.9,t:"Prognose SNB"},
+];
+function App(){
+ return (
+  <div>
+   <h1>Teuerung in der Schweiz: Nationalbank erwartet knapp unter 1 Prozent</h1>
+   <p className="lead">Die Jahresteuerung stieg von 0,8 Prozent im August auf 1,4 Prozent im November. Die SNB hat den Leitzins am 10. Dezember bei 0 Prozent belassen und rechnet für 2026 bis 2028 mit durchschnittlich 0,7 bis 0,9 Prozent.</p>
+   <div className="legend"><span style={{background:OBS}}></span>Beobachtet (Jahresteuerung)<span style={{background:FC}}></span>Prognose der SNB (Jahresdurchschnitt)</div>
+   <div role="img" aria-label="Balkendiagramm der Schweizer Teuerung in Prozent: August 2026 0,8, Oktober 1,5, November 1,4; SNB-Prognose Jahresdurchschnitt 2026 0,7, 2027 0,9, 2028 0,9. Preisstabilität gilt bei 0 bis 2 Prozent.">
+    <ResponsiveContainer width="100%" height={340}>
+     <BarChart data={data} margin={{top:20,right:16,left:0,bottom:8}}>
+      <CartesianGrid strokeDasharray="3 3" stroke="#888" strokeOpacity={0.35} vertical={false}/>
+      <XAxis dataKey="name" stroke="#888" tick={{fill:"#888"}}/>
+      <YAxis domain={[0,2]} ticks={[0,0.5,1,1.5,2]} unit=" %" stroke="#888" tick={{fill:"#888"}} tickFormatter={v=>String(v).replace(".",",")}/>
+      <ReferenceLine y={2} stroke="#888" strokeDasharray="6 4" label={{value:"Obergrenze Preisstabilität (2 %)",fill:"#888",position:"insideTopRight",fontSize:12}}/>
+      <Tooltip formatter={(v,n,p)=>[String(v).replace(".",",")+" %",p.payload.t]} contentStyle={{background:"#fff",color:"#222"}}/>
+      <Bar dataKey="v" radius={[3,3,0,0]}>
+       {data.map((d,i)=><Cell key={i} fill={d.t==="Beobachtet"?OBS:FC}/>)}
+       <LabelList dataKey="v" position="top" formatter={v=>String(v).replace(".",",")+" %"} fill="#888"/>
+      </Bar>
+     </BarChart>
+    </ResponsiveContainer>
+   </div>
+   <p className="legend">Kernzahlen: Aug 0,8 %, Okt 1,5 %, Nov 1,4 %; SNB-Prognose Ø 2026 0,7 %, 2027 0,9 %, 2028 0,9 %.</p>
+   <div className="src">Quellen: <a href="https://www.snb.ch/de/publications/communication/press-releases-restricted/pre_20261210" target="_blank" rel="noopener">SNB, Geldpolitische Lagebeurteilung vom 10.12.2026</a> (August, Prognosen); <a href="https://statistik.admin.ch/de/news/2026-0060" target="_blank" rel="noopener">BFS, Landesindex der Konsumentenpreise November 2026</a> (Oktober, November). Stand: 17.12.2026.</div>
+  </div>
+ );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
