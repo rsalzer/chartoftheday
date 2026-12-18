@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asylentscheide in der EU</title>
+<style>body{margin:0;padding:16px;font-family:system-ui,sans-serif;background:transparent;color:CanvasText}
+h1{font-size:1.4rem;margin:0 0 8px}p.lead{margin:0 0 12px;line-height:1.4}.src{font-size:.8rem;opacity:.8;margin-top:8px}a{color:inherit}</style>
+<script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/recharts@2/umd/Recharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7/babel.min.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+/** @jsx React.createElement */
+/** @jsxFrag React.Fragment */
+const {BarChart,Bar,XAxis,YAxis,Tooltip,Legend,ResponsiveContainer,CartesianGrid}=Recharts;
+const fmt=n=>n==null?'':n.toLocaleString('de-CH').replace(/’/g,'’');
+const data=[
+ {name:'Alle Erstentscheide (160 970)',Positiv:52855,Negativ:108110},
+ {name:'Positive nach Status (52 855)',Flüchtlingsstatus:25465,'Subsidiärer Schutz':15125,'Humanitärer Status':12270}
+];
+const series=[['Positiv','#1b6ca8'],['Negativ','#8a8f98'],['Flüchtlingsstatus','#0e8a6e'],['Subsidiärer Schutz','#d9822b'],['Humanitärer Status','#a24f9c']];
+function App(){return (<div>
+<h1>Nur jeder dritte Asylentscheid in der EU fällt positiv aus</h1>
+<p className="lead">Im dritten Quartal 2026 entschieden die EU-Staaten in erster Instanz über 160 970 Asylanträge, 23,3 % weniger als ein Jahr zuvor. 32,8 % endeten mit Schutz; fast die Hälfte davon als Flüchtlingsstatus.</p>
+<div role="img" aria-label="Gestapelte Balken: 160 970 Erstentscheide im 3. Quartal 2026, davon 52 855 positiv und 108 110 negativ; positive Entscheide nach Status: 25 465 Flüchtlingsstatus, 15 125 subsidiärer Schutz, 12 270 humanitärer Status." style={{height:300}}>
+<ResponsiveContainer width="100%" height="100%"><BarChart layout="vertical" data={data} margin={{left:10,right:20}}>
+<CartesianGrid strokeOpacity={.2} horizontal={false}/>
+<XAxis type="number" tickFormatter={fmt} stroke="currentColor" label={{value:'Personen',position:'insideBottom',offset:-2,fill:'currentColor'}}/>
+<YAxis type="category" dataKey="name" width={150} stroke="currentColor" tick={{fontSize:12}}/>
+<Tooltip formatter={v=>fmt(v)}/><Legend/>
+{series.map(([k,c])=><Bar key={k} dataKey={k} stackId="a" fill={c}/>)}
+</BarChart></ResponsiveContainer></div>
+<p className="src" >Kernzahlen: 160 970 Erstentscheide (Q2 2026: 181 045; Q3 2025: 209 950), davon 52 855 positiv (32,8 %). Eurostat rundet auf 5.</p>
+<p className="src">Quelle: <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php/Asylum_decisions_-_quarterly_statistics" target="_blank" rel="noopener">Eurostat, Asylum decisions – quarterly statistics</a> (Datenstand 11.12.2026), abgerufen am 18.12.2026.</p>
+</div>);}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script></body></html>

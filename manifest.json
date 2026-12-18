@@ -2506,5 +2506,23 @@
       "https://statistik.admin.ch/de/news/2026-0060"
     ],
     "file": "days/2026-12-17.html"
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Nur jeder dritte Asylentscheid in der EU fällt positiv aus",
+    "lead": "Im dritten Quartal 2026 entschieden die EU-Staaten über 160 970 Asylanträge in erster Instanz, 23,3 % weniger als ein Jahr zuvor. 32,8 % endeten mit Schutz.",
+    "category": "Politik",
+    "keywords": [
+      "asyl",
+      "eu",
+      "eurostat",
+      "schutzquote",
+      "erstentscheide"
+    ],
+    "chartType": "stackedBar",
+    "sourceUrls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/index.php/Asylum_decisions_-_quarterly_statistics"
+    ],
+    "file": "days/2026-12-18.html"
   }
 ]
