@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apfelernte 2026 in Deutschland</title>
+<style>body{margin:0;padding:16px;font-family:system-ui,sans-serif;background:transparent;color:CanvasText}
+h1{font-size:1.4rem;margin:0 0 8px}p.lead{margin:0 0 12px;line-height:1.4}.src{font-size:.8rem;opacity:.8;margin-top:8px}a{color:inherit}</style>
+<script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/recharts@2/umd/Recharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7/babel.min.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+/** @jsx React.createElement */
+/** @jsxFrag React.Fragment */
+const {BarChart,Bar,XAxis,YAxis,Tooltip,ResponsiveContainer,CartesianGrid,Cell,ReferenceLine,LabelList}=Recharts;
+const fmt=n=>n.toLocaleString('de-CH');
+const pct=v=>(v>0?'+':'')+String(v).replace('.',',')+' %';
+const data=[
+ {name:'Deutschland',pct:-7.2,t:915500},
+ {name:'Baden-Württemberg',pct:-16.4,t:290900},
+ {name:'Niedersachsen',pct:7.4,t:310500},
+ {name:'Hamburg',pct:6.7,t:55500}
+];
+function App(){return (<div>
+<h1>Apfelernte: Der Süden leidet unter Dürre, der Norden liegt über dem Schnitt</h1>
+<p className="lead">Deutschland erntete 2026 rund 915 500 Tonnen Äpfel, die drittniedrigste Menge der letzten zehn Jahre und 19,5 % weniger als im Rekordjahr 2025. Baden-Württemberg liegt 16,4 % unter dem Zehnjahresmittel, Niedersachsen und Hamburg liegen darüber.</p>
+<div role="img" aria-label="Balkendiagramm: Abweichung der Apfelernte 2026 vom Zehnjahresmittel. Deutschland minus 7,2 Prozent, Baden-Württemberg minus 16,4 Prozent, Niedersachsen plus 7,4 Prozent, Hamburg plus 6,7 Prozent." style={{height:300}}>
+<ResponsiveContainer width="100%" height="100%"><BarChart layout="vertical" data={data} margin={{left:10,right:40}}>
+<CartesianGrid strokeOpacity={.2} horizontal={false}/>
+<XAxis type="number" domain={[-20,12]} tickFormatter={v=>v+' %'} stroke="currentColor" label={{value:'Abweichung vom Zehnjahresmittel',position:'insideBottom',offset:-2,fill:'currentColor'}}/>
+<YAxis type="category" dataKey="name" width={130} stroke="currentColor" tick={{fontSize:12}}/>
+<ReferenceLine x={0} stroke="currentColor"/>
+<Tooltip formatter={(v,n,p)=>[pct(v)+' (Ernte 2026: '+fmt(p.payload.t)+' t)','Abweichung']}/>
+<Bar dataKey="pct">{data.map((d,i)=><Cell key={i} fill={d.pct<0?'#d9822b':'#1b6ca8'}/>)}
+<LabelList dataKey="pct" position="right" formatter={pct} fill="currentColor" style={{fontSize:12}}/></Bar>
+</BarChart></ResponsiveContainer></div>
+<p className="src">Kernzahlen: Ernte 2026 915 500 t (−7,2 % zum Zehnjahresmittel; −19,5 % zu 2025). Baden-Württemberg 290 900 t, Niedersachsen 310 500 t, Hamburg 55 500 t. Nur 2017 (596 700 t) und 2024 (872 000 t) fielen niedriger aus.</p>
+<p className="src">Quelle: <a href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_451_412.html" target="_blank" rel="noopener">Statistisches Bundesamt (Destatis), Pressemitteilung Nr. 451 vom 21.12.2026</a>, abgerufen am 21.12.2026.</p>
+</div>);}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script></body></html>

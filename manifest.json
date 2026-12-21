@@ -2524,5 +2524,23 @@
       "https://ec.europa.eu/eurostat/statistics-explained/index.php/Asylum_decisions_-_quarterly_statistics"
     ],
     "file": "days/2026-12-18.html"
+  },
+  {
+    "date": "2026-12-21",
+    "title": "Apfelernte: Der Süden leidet unter Dürre, der Norden liegt über dem Schnitt",
+    "lead": "Deutschland erntete 2026 rund 915 500 Tonnen Äpfel, die drittniedrigste Menge der letzten zehn Jahre. Baden-Württemberg liegt 16,4 % unter dem Zehnjahresmittel, Niedersachsen 7,4 % darüber.",
+    "category": "Gesellschaft",
+    "keywords": [
+      "apfelernte",
+      "landwirtschaft",
+      "dürre",
+      "destatis",
+      "deutschland"
+    ],
+    "chartType": "bar",
+    "sourceUrls": [
+      "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_451_412.html"
+    ],
+    "file": "days/2026-12-21.html"
   }
 ]
