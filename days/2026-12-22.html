@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USA: Bevölkerung wächst nur noch dank Geburtenüberschuss</title>
+<style>
+  html,body{margin:0;padding:0;background:transparent;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:CanvasText;}
+  .wrap{padding:16px;max-width:820px;margin:0 auto;}
+  h1{font-size:1.5rem;line-height:1.25;margin:0 0 8px;}
+  p.lead{margin:0 0 16px;font-size:1rem;line-height:1.45;opacity:.85;}
+  .src{margin-top:12px;font-size:.8rem;opacity:.75;line-height:1.4;}
+  .src a{color:inherit;}
+  .fallback{font-size:.8rem;opacity:.75;margin-top:8px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>USA: Bevölkerung wächst nur noch dank Geburtenüberschuss</h1>
+  <p class="lead">Zwischen Juli 2025 und Juli 2026 wuchs die US-Bevölkerung um 507 881 Personen (0,15 %). Erstmals in dieser Schätzreihe verlor das Land durch Migration netto Menschen: 28 344.</p>
+  <div id="root"></div>
+  <div class="fallback">Zahlen: Natürlicher Zuwachs +536 225, Nettomigration −28 344, Gesamtwachstum +507 881 (1. Juli 2025 bis 1. Juli 2026).</div>
+  <div class="src">Quelle: <a href="https://www.census.gov/newsroom/press-releases/2026/net-international-migration-historic-low.html" target="_blank" rel="noopener">U.S. Census Bureau, Vintage 2026 Population Estimates (Medienmitteilung CB26-206)</a>, abgerufen am 22.12.2026. Vorjahreswerte stammen aus früheren Schätzreihen und sind nicht direkt vergleichbar.</div>
+</div>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/prop-types@15/prop-types.min.js"></script>
+<script src="https://unpkg.com/recharts@2/umd/Recharts.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+<script type="text/babel">
+/** @jsx React.createElement */
+/** @jsxFrag React.Fragment */
+const { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Cell, LabelList } = Recharts;
+
+// Waterfall: base is invisible, value is the visible segment.
+const data = [
+  { name: "Natürlicher Zuwachs (Geburten minus Todesfälle)", base: 0, value: 536225, label: "+536 225", color: "#2a7ab0" },
+  { name: "Nettomigration aus dem Ausland", base: 507881, value: 28344, label: "−28 344", color: "#d1495b" },
+  { name: "Bevölkerungswachstum total", base: 0, value: 507881, label: "+507 881", color: "#6b7280" },
+];
+const fmt = (n) => n.toLocaleString("de-CH").replace(/’|'/g, " ");
+
+function Tip({ active, payload }) {
+  if (!active || !payload || !payload.length) return null;
+  const d = payload[0].payload;
+  return (
+    <div style={{ background: "Canvas", color: "CanvasText", border: "1px solid #8886", padding: "6px 10px", fontSize: 13 }}>
+      <strong>{d.name}</strong><br />{d.label} Personen
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <div role="img" aria-label="Wasserfalldiagramm: Natürlicher Zuwachs von 536 225 Personen, abzüglich Nettomigration von minus 28 344, ergibt ein Bevölkerungswachstum der USA von 507 881 Personen zwischen Juli 2025 und Juli 2026." style={{ width: "100%", height: 360 }}>
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart data={data} margin={{ top: 24, right: 16, bottom: 8, left: 8 }}>
+          <CartesianGrid strokeDasharray="3 3" stroke="#8884" vertical={false} />
+          <XAxis dataKey="name" tick={{ fill: "currentColor", fontSize: 12 }} interval={0} />
+          <YAxis domain={[0, 600000]} tickFormatter={fmt} tick={{ fill: "currentColor", fontSize: 12 }} width={72} />
+          <Tooltip content={<Tip />} cursor={{ fill: "#8882" }} />
+          <Bar dataKey="base" stackId="a" fill="transparent" isAnimationActive={false} />
+          <Bar dataKey="value" stackId="a" isAnimationActive={false}>
+            {data.map((d, i) => <Cell key={i} fill={d.color} />)}
+            <LabelList dataKey="label" position="top" style={{ fill: "currentColor", fontSize: 13, fontWeight: 600 }} />
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

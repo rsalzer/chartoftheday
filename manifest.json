@@ -2542,5 +2542,23 @@
       "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_451_412.html"
     ],
     "file": "days/2026-12-21.html"
+  },
+  {
+    "date": "2026-12-22",
+    "title": "USA: Bevölkerung wächst nur noch dank Geburtenüberschuss",
+    "lead": "Die US-Bevölkerung wuchs von Juli 2025 bis Juli 2026 um 507 881 Personen (0,15 %). Die Nettomigration war mit minus 28 344 erstmals negativ.",
+    "category": "International",
+    "keywords": [
+      "usa",
+      "census",
+      "bevölkerungswachstum",
+      "migration",
+      "geburtenüberschuss"
+    ],
+    "chartType": "waterfall",
+    "sourceUrls": [
+      "https://www.census.gov/newsroom/press-releases/2026/net-international-migration-historic-low.html"
+    ],
+    "file": "days/2026-12-22.html"
   }
 ]
