@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forschungsausgaben der Firmen: Rekord, aber das Wachstum schwächt sich ab</title>
+<style>
+  body{margin:0;padding:16px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:transparent;color:inherit;line-height:1.45}
+  h1{font-size:1.4rem;margin:0 0 8px}
+  p.lead{margin:0 0 16px;font-size:1rem}
+  .src{margin-top:12px;font-size:.8rem;opacity:.8}
+  .src a{color:inherit}
+  .fallback{font-size:.85rem;opacity:.85;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/prop-types@15/prop-types.min.js"></script>
+<script crossorigin src="https://unpkg.com/recharts@2/umd/Recharts.js"></script>
+<script crossorigin src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+<script type="text/babel">
+/** @jsx React.createElement */
+/** @jsxFrag React.Fragment */
+const { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LabelList } = Recharts;
+
+// Average annual nominal growth of private R&D spending, per BFS survey (as reported by moneycab/economiesuisse on the BFS release of 22.12.2026)
+const data = [
+  { jahr: "2019", wachstum: 4.7 },
+  { jahr: "2021", wachstum: 4.1 },
+  { jahr: "2023", wachstum: 3.4 },
+  { jahr: "2025", wachstum: 3.2 },
+];
+
+function App() {
+  return (
+    <div>
+      <h1>Firmen forschen so viel wie nie – doch das Wachstum nimmt Erhebung für Erhebung ab</h1>
+      <p className="lead">
+        Privatunternehmen gaben 2025 erstmals über 19 Milliarden Franken für eigene Forschung und Entwicklung aus (+1,1 Mrd. gegenüber 2023).
+        Bremsklotz ist die Pharmabranche: Ihre Ausgaben sanken in vier Jahren um 1,4 Mrd. auf knapp 4,8 Mrd. Franken, während die Softwareforschung um 31 Prozent pro Jahr wuchs.
+      </p>
+      <div role="img" aria-label="Liniendiagramm: Durchschnittliches jährliches Wachstum der privaten Forschungsausgaben pro Erhebung: 4,7 Prozent (2019), 4,1 Prozent (2021), 3,4 Prozent (2023), 3,2 Prozent (2025).">
+        <ResponsiveContainer width="100%" height={340}>
+          <LineChart data={data} margin={{ top: 24, right: 24, left: 0, bottom: 24 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#8884" />
+            <XAxis dataKey="jahr" label={{ value: "Erhebungsjahr", position: "insideBottom", offset: -12, fill: "currentColor" }} tick={{ fill: "currentColor" }} />
+            <YAxis domain={[0, 6]} unit=" %" tick={{ fill: "currentColor" }} label={{ value: "Wachstum pro Jahr (nominal)", angle: -90, position: "insideLeft", fill: "currentColor", style: { textAnchor: "middle" } }} />
+            <Tooltip formatter={(v) => [String(v).replace(".", ",") + " %", "Jährliches Wachstum"]} />
+            <Line type="monotone" dataKey="wachstum" stroke="#2a78c8" strokeWidth={3} dot={{ r: 5, fill: "#2a78c8" }}>
+              <LabelList dataKey="wachstum" position="top" formatter={(v) => String(v).replace(".", ",") + " %"} fill="currentColor" />
+            </Line>
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+      <p className="fallback">
+        Kernzahlen: 4,7 % (2019), 4,1 % (2021), 3,4 % (2023), 3,2 % (2025). Ohne den Pharma-Rückgang läge das Wachstum seit 2023 bei rund 6 % pro Jahr und die Ausgaben über 20 Mrd. Franken.
+      </p>
+      <p className="src">
+        Quelle: Bundesamt für Statistik (BFS), Medienmitteilung vom 22.12.2026, <a href="https://www.bfs.admin.ch/de/medienmitteilungen" target="_blank" rel="noopener">bfs.admin.ch</a>;
+        Zahlen gemäss Berichterstattung von <a href="https://www.moneycab.com/schweiz/firmen-investieren-rekordsumme-in-forschung-pharmabranche-bremst/" target="_blank" rel="noopener">Moneycab</a> und <a href="https://www.swiss-press.com/schweiz-forschung-entwicklung-investitionen/1831507" target="_blank" rel="noopener">Swiss-Press</a>. Stand: 23.12.2026.
+        Die Wachstumsraten beziehen sich jeweils auf das durchschnittliche jährliche Wachstum seit der Vorerhebung.
+      </p>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
