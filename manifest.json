@@ -2580,5 +2580,23 @@
       "https://www.swiss-press.com/schweiz-forschung-entwicklung-investitionen/1831507"
     ],
     "file": "days/2026-12-23.html"
+  },
+  {
+    "date": "2026-12-24",
+    "title": "Museen: Digital erfasst ist noch lange nicht online",
+    "lead": "78 % der Schweizer Museen haben ihre Sammlung zumindest teilweise digital inventarisiert, aber nur 35 % machen das Inventar auch online zugänglich. Bei besucherstarken Museen sind es 59 %, bei besucherschwachen 29 %.",
+    "category": "Kultur",
+    "keywords": [
+      "museen",
+      "sammlung",
+      "inventar",
+      "digitalisierung",
+      "bfs"
+    ],
+    "chartType": "groupedBar",
+    "sourceUrls": [
+      "https://www.bfs.admin.ch/de/newnsb/vnQ583fskzDh"
+    ],
+    "file": "days/2026-12-24.html"
   }
 ]

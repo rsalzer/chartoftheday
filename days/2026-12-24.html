@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Museen: Sammlungen online</title>
+<style>body{margin:0;padding:16px;font-family:system-ui,sans-serif;background:transparent;color:CanvasText}
+h1{font-size:1.4rem;margin:0 0 8px}p.lead{margin:0 0 12px;line-height:1.4}.src{font-size:.8rem;opacity:.8;margin-top:8px}a{color:inherit}</style>
+<script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/recharts@2/umd/Recharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7/babel.min.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+/** @jsx React.createElement */
+/** @jsxFrag React.Fragment */
+const {BarChart,Bar,XAxis,YAxis,Tooltip,Legend,ResponsiveContainer,CartesianGrid,LabelList}=Recharts;
+const data=[
+ {name:'Alle Museen',digital:78,online:35},
+ {name:'Besucherstarke Museen (ab 50 000 Eintritten)',digital:92,online:59},
+ {name:'Besucherschwache Museen (unter 5000 Eintritten)',digital:74,online:29}
+];
+const lab=v=>v+' %';
+function App(){return (<div>
+<h1>Museen: Digital erfasst ist noch lange nicht online</h1>
+<p className="lead">78 % der Schweizer Museen haben ihre Sammlung zumindest teilweise digital inventarisiert, aber nur 35 % machen das Inventar auch online zugänglich. Bei besucherstarken Museen sind es 59 %, bei besucherschwachen 29 %.</p>
+<div role="img" aria-label="Gruppiertes Balkendiagramm: Anteil der Museen mit digitalem Inventar und mit online zugänglichem Inventar. Alle Museen 78 und 35 Prozent, besucherstarke 92 und 59 Prozent, besucherschwache 74 und 29 Prozent." style={{height:360}}>
+<ResponsiveContainer width="100%" height="100%"><BarChart layout="vertical" data={data} margin={{left:10,right:40}}>
+<CartesianGrid strokeOpacity={.2} horizontal={false}/>
+<XAxis type="number" domain={[0,100]} tickFormatter={lab} stroke="currentColor" label={{value:'Anteil der Museen',position:'insideBottom',offset:-2,fill:'currentColor'}}/>
+<YAxis type="category" dataKey="name" width={150} stroke="currentColor" tick={{fontSize:12}}/>
+<Tooltip formatter={(v,n)=>[v+' %',n]}/>
+<Legend verticalAlign="top"/>
+<Bar dataKey="digital" name="Digitales Inventar (mindestens teilweise)" fill="#1b6ca8"><LabelList dataKey="digital" position="right" formatter={lab} fill="currentColor" style={{fontSize:12}}/></Bar>
+<Bar dataKey="online" name="Inventar online (mindestens teilweise)" fill="#d9822b"><LabelList dataKey="online" position="right" formatter={lab} fill="currentColor" style={{fontSize:12}}/></Bar>
+</BarChart></ResponsiveContainer></div>
+<p className="src">Kernzahlen: 1101 öffentlich zugängliche Museen, 15,7 Millionen Eintritte 2025. Erstmals erhoben, daher kein Vergleich mit Vorjahren. Nach Museumsart: Kunstmuseen 49 % online, technische Museen 22 %.</p>
+<p className="src">Quelle: <a href="https://www.bfs.admin.ch/de/newnsb/vnQ583fskzDh" target="_blank" rel="noopener">Bundesamt für Statistik (BFS), Medienmitteilung vom 21.12.2026</a>, abgerufen am 24.12.2026.</p>
+</div>);}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script></body></html>
