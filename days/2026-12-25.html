@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umzüge 2025: Wer zieht wie oft um?</title>
+<style>
+  body{margin:0;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:transparent;color:inherit}
+  h1{font-size:1.4rem;line-height:1.25;margin:0 0 8px}
+  p.lead{margin:0 0 16px;font-size:1rem;line-height:1.45}
+  .src{margin-top:12px;font-size:.8rem;opacity:.8}
+  .src a{color:inherit}
+  .fallback{font-size:.8rem;opacity:.8;margin:8px 0 0}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/recharts@2/umd/Recharts.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+<script type="text/babel">
+/** @jsx React.createElement */
+/** @jsxFrag React.Fragment */
+const { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, LabelList, CartesianGrid } = Recharts;
+// Moving rate 2025, % of the resident population (BFS, press release 7.12.2026)
+const data = [
+  { name: "1–2-Zimmer-Wohnungen", v: 14.9, g: 1 },
+  { name: "Ausländische Staatsangehörige", v: 13.7, g: 1 },
+  { name: "Ledige", v: 12.1, g: 1 },
+  { name: "Mehrfamilienhäuser", v: 10.3, g: 1 },
+  { name: "Städtische Gemeinden", v: 9.8, g: 1 },
+  { name: "Gesamtbevölkerung", v: 9.1, g: 0 },
+  { name: "Schweizer Staatsangehörige", v: 7.5, g: 2 },
+  { name: "Ländliche Gemeinden", v: 7.5, g: 2 },
+  { name: "Wohnungen mit 4+ Zimmern", v: 7.3, g: 2 },
+  { name: "Verheiratete", v: 6.5, g: 2 },
+  { name: "Einfamilienhäuser", v: 5.1, g: 2 }
+];
+const col = { 0: "#898989", 1: "#2a78b5", 2: "#c8651b" };
+function App() {
+  const fmt = (x) => x.toLocaleString("de-CH", { minimumFractionDigits: 1 }) + " %";
+  return (
+    <div>
+      <h1>Umzüge auf Zehnjahrestief: Singles und Mieter ziehen am häufigsten um</h1>
+      <p className="lead">2025 zogen 9,1 % der Bevölkerung um – so wenig wie seit zehn Jahren nicht. In kleinen Wohnungen (14,9 %) wird dreimal so oft gezügelt wie in Einfamilienhäusern (5,1 %).</p>
+      <div role="img" aria-label="Balkendiagramm: Umzugsquote 2025 nach Merkmalen. Am höchsten bei 1–2-Zimmer-Wohnungen mit 14,9 Prozent, am tiefsten bei Einfamilienhäusern mit 5,1 Prozent; Gesamtbevölkerung 9,1 Prozent.">
+        <ResponsiveContainer width="100%" height={460}>
+          <BarChart data={data} layout="vertical" margin={{ left: 8, right: 48, top: 4, bottom: 4 }}>
+            <CartesianGrid horizontal={false} stroke="currentColor" strokeOpacity={0.15} />
+            <XAxis type="number" domain={[0, 16]} tickFormatter={(x) => x + " %"} stroke="currentColor" tick={{ fill: "currentColor", fontSize: 12 }} />
+            <YAxis type="category" dataKey="name" width={190} stroke="currentColor" tick={{ fill: "currentColor", fontSize: 12 }} />
+            <Tooltip formatter={(x) => fmt(x)} labelStyle={{ color: "#222" }} itemStyle={{ color: "#222" }} />
+            <Bar dataKey="v" name="Umzugsquote 2025" isAnimationActive={false}>
+              {data.map((d, i) => <Cell key={i} fill={col[d.g]} />)}
+              <LabelList dataKey="v" position="right" formatter={fmt} fill="currentColor" style={{ fontSize: 12, fill: "currentColor" }} />
+            </Bar>
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+      <p className="fallback">Umzugsquote 2025 (Anteil der Wohnbevölkerung): Gesamt 9,1 %; 1–2 Zimmer 14,9 %; Ausländer 13,7 %; Ledige 12,1 %; Einfamilienhäuser 5,1 %. Blau: über, orange: unter dem Durchschnitt.</p>
+      <p className="src">Quelle: <a href="https://www.bfs.admin.ch/de/newnsb/tq7RzBX2ciQl" target="_blank" rel="noopener">Bundesamt für Statistik, Medienmitteilung «2025 erreichten die Umzüge den tiefsten Stand der letzten zehn Jahre»</a> (7.12.2026). Abgerufen am 25.12.2026.</p>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
