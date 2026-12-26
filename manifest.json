@@ -2615,5 +2615,24 @@
       "https://www.bfs.admin.ch/de/newnsb/tq7RzBX2ciQl"
     ],
     "file": "days/2026-12-25.html"
+  },
+  {
+    "date": "2026-12-26",
+    "title": "Schweizer Wirtschaft im 3. Quartal: Industrie trägt, Energie bremst",
+    "lead": "Das reale BIP wuchs im dritten Quartal 2026 um 0,2 % gegenüber dem Vorquartal. Die Industrie stützte, die Dienstleistungen stagnierten, die Stromproduktion brach um 5,1 % ein.",
+    "category": "Wirtschaft",
+    "keywords": [
+      "bip",
+      "seco",
+      "konjunktur",
+      "industrie",
+      "energie"
+    ],
+    "chartType": "lollipop",
+    "sourceUrls": [
+      "https://www.admin.ch/de/newnsb/u8yX5hRNMGol",
+      "https://www.seco.admin.ch/gdp"
+    ],
+    "file": "days/2026-12-26.html"
   }
 ]
