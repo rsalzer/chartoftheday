@@ -2634,5 +2634,26 @@
       "https://www.seco.admin.ch/gdp"
     ],
     "file": "days/2026-12-26.html"
+  },
+  {
+    "date": "2026-12-27",
+    "title": "Grippewelle: Fallzahlen verdoppeln sich fast jede Woche",
+    "lead": "Seit Ende November hat sich die Zahl der gemeldeten Grippefälle pro 100'000 Einwohner von 2,3 auf 13,4 erhöht. Die Werte können durch Nachmeldungen noch steigen.",
+    "category": "Gesundheit",
+    "keywords": [
+      "grippe",
+      "influenza",
+      "bag",
+      "atemwegserkrankungen",
+      "grippewelle"
+    ],
+    "chartType": "area",
+    "sourceUrls": [
+      "https://www.suedostschweiz.ch/panorama/grippewelle-steht-in-der-schweiz-bevor-covid-faelle-nehmen-weiter-zu-2255997",
+      "https://www.suedostschweiz.ch/panorama/grippewelle-aktuell-die-grippe-ist-da-corona-breitet-sich-weiter-aus-2266570",
+      "https://www.suedostschweiz.ch/panorama/grippewelle-aktuell-starker-anstieg-der-grippefaelle-vor-weihnachten-2271584",
+      "https://www.suedostschweiz.ch/panorama/grippewelle-und-corona-auf-dem-vormarsch-so-ist-die-lage-in-der-schweiz-vor-weihnachten-2280060"
+    ],
+    "file": "days/2026-12-27.html"
   }
 ]
