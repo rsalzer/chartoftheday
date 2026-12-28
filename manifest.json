@@ -2655,5 +2655,23 @@
       "https://www.suedostschweiz.ch/panorama/grippewelle-und-corona-auf-dem-vormarsch-so-ist-die-lage-in-der-schweiz-vor-weihnachten-2280060"
     ],
     "file": "days/2026-12-27.html"
+  },
+  {
+    "date": "2026-12-28",
+    "title": "EU-Landwirtschaft: Reales Einkommen je Arbeitskraft 2026 um fast 15 % gesunken",
+    "lead": "In 22 EU-Ländern ging der Indikator zurück, am stärksten in Slowenien, Ungarn und Litauen. Nur fünf Länder verzeichneten ein Plus; es ist eine erste Schätzung von Eurostat.",
+    "category": "International",
+    "keywords": [
+      "landwirtschaft",
+      "eurostat",
+      "eu",
+      "faktoreinkommen",
+      "agrarsektor"
+    ],
+    "chartType": "bar",
+    "sourceUrls": [
+      "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261216-4"
+    ],
+    "file": "days/2026-12-28.html"
   }
 ]
