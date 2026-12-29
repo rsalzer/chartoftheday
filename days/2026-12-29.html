@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tropennächte 2003 und 2026</title>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/prop-types@15/prop-types.min.js"></script>
+<script src="https://unpkg.com/recharts@2/umd/Recharts.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+<style>
+  body{margin:0;padding:12px;font-family:system-ui,sans-serif;background:transparent;color:inherit}
+  h1{font-size:1.35rem;margin:0 0 6px;line-height:1.25}
+  p.lead{margin:0 0 12px;font-size:.98rem;line-height:1.4}
+  .src,.fb{font-size:.8rem;opacity:.8;margin-top:8px;line-height:1.4}
+  a{color:inherit}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+/** @jsx React.createElement */
+/** @jsxFrag React.Fragment */
+const { ComposedChart, Bar, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, LabelList } = Recharts;
+// Source: MeteoSchweiz Klimabulletin Sommer 2026, via swissinfo (11.09.2026)
+const data = [
+  { station: "Locarno/Monti", y2003: 42, y2026: 50, range: [42, 50] },
+  { station: "Neuchâtel", y2003: 15, y2026: 30, range: [15, 30] },
+];
+const C03 = "#E69F00", C26 = "#0072B2", STEM = "#888888";
+function App() {
+  return (
+    <div>
+      <h1>Rekordsommer 2026: Deutlich mehr Tropennächte als im Hitzesommer 2003</h1>
+      <p className="lead">In Locarno/Monti registrierte MeteoSchweiz 50 Nächte mit mindestens 20 °C, in Neuchâtel 30 – doppelt so viele wie 2003. Die vorläufige Jahresbilanz sieht 2026 zudem rund 2 °C über dem Mittel 1991–2020 und 0,4 °C über dem bisherigen Rekordjahr 2022.</p>
+      <div role="img" aria-label="Punktdiagramm: Tropennächte im Sommer 2003 und 2026. Locarno/Monti 42 auf 50, Neuchâtel 15 auf 30." style={{width:"100%",height:340}}>
+        <ResponsiveContainer width="100%" height="100%">
+          <ComposedChart data={data} margin={{top:24,right:24,left:0,bottom:8}}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#88888855" />
+            <XAxis dataKey="station" />
+            <YAxis domain={[0,60]} label={{value:"Tropennächte (Tmin ≥ 20 °C)",angle:-90,position:"insideLeft",style:{textAnchor:"middle",fontSize:12}}} />
+            <Tooltip />
+            <Legend />
+            <Bar dataKey="range" name="Zunahme" fill={STEM} barSize={4} legendType="none" tooltipType="none" />
+            <Line dataKey="y2003" name="Sommer 2003" stroke="none" dot={{r:9,fill:C03,stroke:C03}} activeDot={{r:10}} isAnimationActive={false}>
+              <LabelList dataKey="y2003" position="left" offset={14} />
+            </Line>
+            <Line dataKey="y2026" name="Sommer 2026" stroke="none" dot={{r:9,fill:C26,stroke:C26}} activeDot={{r:10}} isAnimationActive={false}>
+              <LabelList dataKey="y2026" position="right" offset={14} />
+            </Line>
+          </ComposedChart>
+        </ResponsiveContainer>
+      </div>
+      <div className="fb">Kernzahlen: Locarno/Monti 42 (2003) → 50 (2026) Tropennächte; Neuchâtel 15 → 30. Sommer 2026: 17,2 °C landesweit, 3,4 °C über der Norm 1991–2020 (2003: 16,9 °C).</div>
+      <div className="src">Quellen: MeteoSchweiz, Klimabulletin Sommer 2026, wiedergegeben von <a href="https://www.swissinfo.ch/ger/klimaanpassung/der-schweizer-rekordsommer-2026-in-zahlen/92026851" target="_blank" rel="noopener">swissinfo (11.09.2026)</a>; vorläufige Jahresbilanz: <a href="https://www.swissinfo.ch/eng/climate-adaptation/2026-is-on-track-to-become-the-hottest-year-on-record-in-switzerland/92562403" target="_blank" rel="noopener">swissinfo/Keystone-SDA (17.12.2026)</a>. Stand: 29.12.2026. Die definitive Jahresbilanz erscheint im Januar.</div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
