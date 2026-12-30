@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyberangriffe auf kritische Infrastruktur: Meldungen auf Rekordhoch</title>
+<style>
+  body{margin:0;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:transparent;color:inherit;}
+  h1{font-size:1.4rem;line-height:1.25;margin:0 0 8px;}
+  p.lead{margin:0 0 12px;font-size:1rem;line-height:1.45;}
+  p.fallback{font-size:.85rem;opacity:.8;margin:8px 0;}
+  p.source{font-size:.8rem;opacity:.85;margin:8px 0 0;}
+  a{color:inherit;}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/prop-types/15.8.1/prop-types.min.js"></script>
+<script crossorigin src="https://unpkg.com/recharts@2/umd/Recharts.js"></script>
+<script crossorigin src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+<script type="text/babel">
+/** @jsx React.createElement */
+/** @jsxFrag React.Fragment */
+const {ResponsiveContainer, ComposedChart, Bar, Line, XAxis, YAxis, CartesianGrid, Tooltip, LabelList} = Recharts;
+
+// Meldungen im Rahmen der Meldepflicht für Cyberangriffe (BACS).
+// Ø bisher: ca. 40 pro Monat (Zeitraum vom BACS nicht präzisiert); Nov: ganzer Monat;
+// 1.–14. Dez.: Stand 16.12.; Dez. Stand 24.12.: 149 (BACS «Im Fokus»).
+const data = [
+  {name:"Ø pro Monat bis Oktober", v:40, note:"ca., Zeitraum nicht präzisiert"},
+  {name:"November 2026 (ganzer Monat)", v:82, note:"Rekord"},
+  {name:"Dezember, erste 2 Wochen", v:101, note:"Stand 16.12."},
+  {name:"Dezember, Stand 24.12.", v:149, note:"Höchststand"},
+];
+const fmt = v => v;
+
+function App(){
+  return (
+    <div>
+      <h1>Cyberangriffe auf kritische Infrastruktur: Meldungen an den Bund auf Rekordhoch</h1>
+      <p className="lead">Das Bundesamt für Cybersicherheit erhielt im November 82 Pflichtmeldungen, bisher waren es im Schnitt rund 40 pro Monat. Im Dezember waren es bis zum 24. Dezember bereits 149, der bisher höchste Stand. Der Dezember ist noch nicht abgeschlossen.</p>
+      <div role="img" aria-label="Punktdiagramm: Meldungen von Cyberangriffen auf kritische Infrastruktur an das BACS. Durchschnitt bisher rund 40 pro Monat, November 2026 82, Dezember bis 16. Dezember 101, Dezember bis 24. Dezember 149.">
+        <ResponsiveContainer width="100%" height={340}>
+          <ComposedChart data={data} margin={{top:24,right:24,bottom:24,left:8}}>
+            <CartesianGrid strokeDasharray="3 3" stroke="currentColor" strokeOpacity={0.15} vertical={false}/>
+            <XAxis dataKey="name" stroke="currentColor" interval={0} tick={{fill:"currentColor",fontSize:11}}/>
+            <YAxis domain={[0,160]} stroke="currentColor" tick={{fill:"currentColor",fontSize:12}}
+              label={{value:"Pflichtmeldungen",angle:-90,position:"insideLeft",fill:"currentColor",fontSize:12}}/>
+            <Tooltip cursor={false} formatter={(v,n,p)=>[v+" ("+p.payload.note+")","Meldungen"]} contentStyle={{background:"Canvas",color:"CanvasText"}}/>
+            <Bar dataKey="v" barSize={3} fill="#7a7a7a" isAnimationActive={false}/>
+            <Line dataKey="v" stroke="none" isAnimationActive={false} dot={{r:9,fill:"#d95f02",stroke:"#d95f02"}} activeDot={{r:10}}>
+              <LabelList dataKey="v" position="top" offset={14} fill="currentColor" fontSize={13}/>
+            </Line>
+          </ComposedChart>
+        </ResponsiveContainer>
+      </div>
+      <p className="fallback">Kernzahlen: Ø rund 40 pro Monat bisher; November 2026: 82; Dezember: 101 (bis 16.12.), 149 (Stand 24.12.).</p>
+      <p className="fallback">Hinweis: Die Zeiträume sind nicht gleich lang (Monat vs. Teilmonat). Der Durchschnitt von «rund 40» wird vom BACS ohne genauen Zeitraum angegeben. Die Zahl 149 stammt von der BACS-Seite «Im Fokus», die Zahlen 40, 82 und 101 aus der Medienmitteilung vom 16. Dezember 2026.</p>
+      <p className="source">Quellen: <a href="https://www.admin.ch/de/newnsb/e49tO-t4z6Nk" target="_blank" rel="noopener">BACS, Medienmitteilung vom 16. Dezember 2026</a>; <a href="https://www.bacs.admin.ch/de/im-fokus" target="_blank" rel="noopener">BACS, Im Fokus</a>. Abgerufen am 30. Dezember 2026.</p>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>

@@ -2692,5 +2692,24 @@
       "https://www.swissinfo.ch/eng/climate-adaptation/2026-is-on-track-to-become-the-hottest-year-on-record-in-switzerland/92562403"
     ],
     "file": "days/2026-12-29.html"
+  },
+  {
+    "date": "2026-12-30",
+    "title": "Cyberangriffe auf kritische Infrastruktur: Meldungen an den Bund auf Rekordhoch",
+    "lead": "Das BACS erhielt im November 82 Pflichtmeldungen, bisher waren es im Schnitt rund 40 pro Monat. Im Dezember waren es bis zum 24. Dezember bereits 149, der bisher höchste Stand.",
+    "category": "Tech",
+    "keywords": [
+      "cyberangriffe",
+      "bacs",
+      "meldepflicht",
+      "ki-agenten",
+      "kritische infrastruktur"
+    ],
+    "chartType": "lollipop",
+    "sourceUrls": [
+      "https://www.admin.ch/de/newnsb/e49tO-t4z6Nk",
+      "https://www.bacs.admin.ch/de/im-fokus"
+    ],
+    "file": "days/2026-12-30.html"
   }
 ]
