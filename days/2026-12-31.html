@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>25 Jahre Euro-Bargeld: Wo die Preise 2002 wirklich stiegen</title>
+<style>
+  body{margin:0;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:transparent;color:inherit;}
+  h1{font-size:1.4rem;line-height:1.25;margin:0 0 8px;}
+  p.lead{margin:0 0 12px;font-size:1rem;line-height:1.45;}
+  p.fallback{font-size:.85rem;opacity:.8;margin:8px 0;}
+  p.source{font-size:.8rem;opacity:.85;margin:8px 0 0;}
+  a{color:inherit;}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/prop-types/15.8.1/prop-types.min.js"></script>
+<script crossorigin src="https://unpkg.com/recharts@2/umd/Recharts.js"></script>
+<script crossorigin src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+<script type="text/babel">
+/** @jsx React.createElement */
+/** @jsxFrag React.Fragment */
+const {ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, LabelList, Cell, ReferenceLine} = Recharts;
+
+// Destatis, Pressemitteilung N087 (15.12.2026): Preisänderung 2002 gegenüber 2001, Deutschland.
+const data = [
+  {name: "Gaststätten und Beherbergung", v: 3.6},
+  {name: "Nettokaltmieten", v: 1.4},
+  {name: "Nahrungsmittel", v: 1.0},
+  {name: "Haushaltsenergie und Kraftstoffe", v: 0.3},
+  {name: "Langlebige Gebrauchsgüter", v: -0.4},
+];
+const OVERALL = 1.4;
+const fmt = (x) => x.toFixed(1).replace(".", ",").replace("-", "−") + " %";
+
+function App() {
+  return (
+    <div>
+      <h1>25 Jahre Euro-Bargeld: Wo die Preise 2002 wirklich stiegen</h1>
+      <p className="lead">Die Gesamtteuerung in Deutschland lag im Jahr der Bargeld-Einführung bei 1,4 %. Nur Restaurants und Hotels verteuerten sich deutlich stärker, langlebige Gebrauchsgüter wurden sogar günstiger.</p>
+      <div role="img" aria-label="Balkendiagramm: Preisänderung 2002 gegenüber 2001 in Deutschland nach Kategorie. Gaststätten und Beherbergung plus 3,6 Prozent, Nettokaltmieten plus 1,4, Nahrungsmittel plus 1,0, Energie plus 0,3, langlebige Gebrauchsgüter minus 0,4. Gesamtinflation 1,4 Prozent.">
+        <ResponsiveContainer width="100%" height={300}>
+          <BarChart data={data} layout="vertical" margin={{top: 8, right: 48, left: 8, bottom: 24}}>
+            <CartesianGrid strokeDasharray="3 3" opacity={0.3} horizontal={false} />
+            <XAxis type="number" domain={[-1, 4]} tickFormatter={(x) => x + " %"} stroke="currentColor" label={{value: "Veränderung gegenüber Vorjahr 2001 (in %)", position: "bottom", offset: 4, fill: "currentColor", fontSize: 12}} />
+            <YAxis type="category" dataKey="name" width={170} stroke="currentColor" tick={{fontSize: 12, fill: "currentColor"}} />
+            <Tooltip formatter={(x) => fmt(x)} />
+            <ReferenceLine x={OVERALL} stroke="currentColor" strokeDasharray="4 4" label={{value: "Gesamt 1,4 %", position: "top", fill: "currentColor", fontSize: 11}} />
+            <Bar dataKey="v" isAnimationActive={false}>
+              {data.map((d, i) => <Cell key={i} fill={d.v > OVERALL ? "#d55e00" : "#0072b2"} />)}
+              <LabelList dataKey="v" position="right" formatter={fmt} fill="currentColor" fontSize={12} />
+            </Bar>
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+      <p className="fallback">Preisänderung 2002: Gaststätten +3,6 %, Mieten +1,4 %, Nahrungsmittel +1,0 %, Energie +0,3 %, Gebrauchsgüter −0,4 %; Gesamtinflation +1,4 %.</p>
+      <p className="source">Quelle: <a href="https://destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_N087_61.html" target="_blank" rel="noopener">Statistisches Bundesamt (Destatis), Pressemitteilung N087 vom 15.12.2026</a>. Stand: 31.12.2026.</p>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

@@ -2711,5 +2711,23 @@
       "https://www.bacs.admin.ch/de/im-fokus"
     ],
     "file": "days/2026-12-30.html"
+  },
+  {
+    "date": "2026-12-31",
+    "title": "25 Jahre Euro-Bargeld: Wo die Preise 2002 wirklich stiegen",
+    "lead": "Die Gesamtteuerung in Deutschland lag im Jahr der Bargeld-Einführung bei 1,4 %. Nur Restaurants und Hotels verteuerten sich deutlich stärker, langlebige Gebrauchsgüter wurden sogar günstiger.",
+    "category": "Wirtschaft",
+    "keywords": [
+      "euro-bargeld",
+      "inflation",
+      "verbraucherpreise",
+      "teuro",
+      "destatis"
+    ],
+    "chartType": "bar",
+    "sourceUrls": [
+      "https://destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_N087_61.html"
+    ],
+    "file": "days/2026-12-31.html"
   }
 ]
