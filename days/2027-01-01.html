@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Museen: 6 % der Häuser, 65 % der Eintritte</title>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/recharts@2/umd/Recharts.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+<style>
+body{margin:0;padding:16px;font-family:system-ui,sans-serif;background:transparent;color:inherit}
+h1{font-size:1.4rem;margin:0 0 8px}
+p.lead{margin:0 0 16px;line-height:1.45}
+.src{font-size:.8rem;margin-top:12px;opacity:.85}
+.fallback{font-size:.85rem;margin-top:8px}
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+/** @jsx React.createElement */
+/** @jsxFrag React.Fragment */
+const {ResponsiveContainer,BarChart,Bar,XAxis,YAxis,Tooltip,Legend,LabelList}=Recharts;
+// Source: BFS Museumsstatistik 2025 (press release 21.12.2026)
+const data=[
+  {name:"Anteil an allen Museen (1101)",gross:94,stark:6},
+  {name:"Anteil an allen Eintritten (15,7 Mio.)",gross:35,stark:65}
+];
+const C1="#2a6fdb",C2="#b8b8b8";
+function App(){
+  return (
+    <div>
+      <h1>Museen: 6 % der Häuser, 65 % der Eintritte</h1>
+      <p className="lead">2025 zählten die Schweizer Museen 15,7 Millionen Eintritte. Fast zwei Drittel davon entfielen auf nur 68 der 1101 Museen, die mindestens 50 000 Besuche pro Jahr verzeichnen.</p>
+      <div role="img" aria-label="Gestapeltes Balkendiagramm: Museen mit mindestens 50 000 Eintritten sind 6 Prozent aller Schweizer Museen, vereinen aber 65 Prozent aller Eintritte 2025." style={{width:"100%",height:260}}>
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={data} layout="vertical" margin={{left:10,right:20,top:10,bottom:10}}>
+            <XAxis type="number" domain={[0,100]} unit=" %" stroke="currentColor"/>
+            <YAxis type="category" dataKey="name" width={150} stroke="currentColor" tick={{fontSize:12}}/>
+            <Tooltip formatter={(v)=>v+" %"}/>
+            <Legend/>
+            <Bar dataKey="stark" name="68 Museen mit ≥ 50 000 Eintritten" stackId="a" fill={C1}><LabelList dataKey="stark" position="insideLeft" formatter={(v)=>v+" %"} fill="#fff"/></Bar>
+            <Bar dataKey="gross" name="Übrige Museen" stackId="a" fill={C2}><LabelList dataKey="gross" position="insideRight" formatter={(v)=>v+" %"} fill="#000"/></Bar>
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+      <div className="fallback">Kurz: 68 von 1101 Museen (6 %) erzielten 65 % der 15,7 Millionen Eintritte; Kunstmuseen 4,3 Mio., archäologische, historische und ethnografische Museen 3,8 Mio.</div>
+      <div className="src">Quelle: <a href="https://www.bfs.admin.ch/de/newnsb/vnQ583fskzDh" target="_blank" rel="noopener">Bundesamt für Statistik, Museumsstatistik 2025</a> (Medienmitteilung vom 21.12.2026), abgerufen am 01.01.2027. Anteil «übrige Museen» als Differenz zu 100 % berechnet.</div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>

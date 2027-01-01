@@ -2729,5 +2729,22 @@
       "https://destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_N087_61.html"
     ],
     "file": "days/2026-12-31.html"
+  },
+  {
+    "date": "2027-01-01",
+    "title": "Museen: 6 % der Häuser, 65 % der Eintritte",
+    "lead": "2025 zählten die Schweizer Museen 15,7 Millionen Eintritte. Fast zwei Drittel davon entfielen auf nur 68 der 1101 Museen mit mindestens 50 000 Besuchen.",
+    "category": "Kultur",
+    "keywords": [
+      "museen",
+      "museumsstatistik",
+      "eintritte",
+      "besucherrekord"
+    ],
+    "chartType": "stackedBar",
+    "sourceUrls": [
+      "https://www.bfs.admin.ch/de/newnsb/vnQ583fskzDh"
+    ],
+    "file": "days/2027-01-01.html"
   }
 ]
