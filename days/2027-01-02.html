@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AHV-Renten steigen 2027: Minimalrente auf 1280 Franken</title>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/recharts@2/umd/Recharts.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+<style>
+body{margin:0;padding:16px;font-family:system-ui,sans-serif;background:transparent;color:inherit}
+h1{font-size:1.4rem;margin:0 0 8px}
+p.lead{margin:0 0 16px;line-height:1.45}
+.src{font-size:.8rem;margin-top:12px;opacity:.85}
+.fallback{font-size:.85rem;margin-top:8px}
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+/** @jsx React.createElement */
+/** @jsxFrag React.Fragment */
+const {ResponsiveContainer,ScatterChart,Scatter,XAxis,YAxis,Tooltip,Legend,LabelList,CartesianGrid}=Recharts;
+// Source: Bundesrat / BSV, Medienmitteilung 2.10.2026
+const OLD="#d97706", NEW="#2563eb", LINE="#9ca3af";
+const rows={1:"Minimalrente",2:"Maximalrente"};
+const oldPts=[{x:1260,y:1},{x:2520,y:2}];
+const newPts=[{x:1280,y:1},{x:2560,y:2}];
+const link1=[{x:1260,y:1},{x:1280,y:1}];
+const link2=[{x:2520,y:2},{x:2560,y:2}];
+const tip=({active,payload})=>{
+  if(!active||!payload||!payload.length)return null;
+  const p=payload[0].payload;
+  return <div style={{background:"#fff",color:"#111",border:"1px solid #ccc",padding:"6px 10px",fontSize:13}}>
+    {rows[p.y]}: CHF {p.x} pro Monat</div>;
+};
+function App(){
+  return <>
+    <h1>AHV-Renten steigen 2027: Minimalrente auf 1280 Franken</h1>
+    <p className="lead">Der Bundesrat erhöht die AHV/IV-Renten per 1. Januar 2027 um rund 1,59 Prozent. Die Mehrkosten von rund 1,055 Milliarden Franken entfallen zu 940 Millionen auf die AHV und zu 115 Millionen auf die IV.</p>
+    <div role="img" aria-label="Hantelgrafik: Minimalrente steigt von 1260 auf 1280 Franken pro Monat, Maximalrente von 2520 auf 2560 Franken." style={{width:"100%",height:280}}>
+      <ResponsiveContainer width="100%" height="100%">
+        <ScatterChart margin={{top:20,right:30,bottom:20,left:10}}>
+          <CartesianGrid strokeOpacity={0.2}/>
+          <XAxis type="number" dataKey="x" domain={[1000,2800]} ticks={[1000,1500,2000,2500]} name="CHF" label={{value:"Franken pro Monat",position:"insideBottom",offset:-10}}/>
+          <YAxis type="number" dataKey="y" domain={[0.5,2.5]} ticks={[1,2]} tickFormatter={v=>rows[v]} width={100}/>
+          <Tooltip content={tip}/>
+          <Legend verticalAlign="top"/>
+          <Scatter name="" data={link1} line={{stroke:LINE,strokeWidth:3}} shape={()=>null} legendType="none" isAnimationActive={false}/>
+          <Scatter name="" data={link2} line={{stroke:LINE,strokeWidth:3}} shape={()=>null} legendType="none" isAnimationActive={false}/>
+          <Scatter name="bis Ende 2026" data={oldPts} fill={OLD} isAnimationActive={false}>
+            <LabelList dataKey="x" position="left" offset={10}/>
+          </Scatter>
+          <Scatter name="ab 2027" data={newPts} fill={NEW} isAnimationActive={false}>
+            <LabelList dataKey="x" position="right" offset={10}/>
+          </Scatter>
+        </ScatterChart>
+      </ResponsiveContainer>
+    </div>
+    <div className="fallback">Minimalrente: 1260 → 1280 Franken (+20); Maximalrente: 2520 → 2560 Franken (+40) pro Monat.</div>
+    <div className="src">Quelle: <a href="https://www.admin.ch/de/newnsb/BqB41FVYi5FB" target="_blank" rel="noopener">Bundesrat/BSV, Medienmitteilung vom 2. Oktober 2026</a>. Stand: 2. Januar 2027.</div>
+  </>;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>

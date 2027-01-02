@@ -2746,5 +2746,23 @@
       "https://www.bfs.admin.ch/de/newnsb/vnQ583fskzDh"
     ],
     "file": "days/2027-01-01.html"
+  },
+  {
+    "date": "2027-01-02",
+    "title": "AHV-Renten steigen 2027: Minimalrente auf 1280 Franken",
+    "lead": "Der Bundesrat erhöht die AHV/IV-Renten per 1. Januar 2027 um rund 1,59 Prozent. Die Mehrkosten von rund 1,055 Milliarden Franken entfallen zu 940 Millionen auf die AHV und zu 115 Millionen auf die IV.",
+    "category": "Gesellschaft",
+    "keywords": [
+      "ahv",
+      "renten",
+      "rentenerhöhung",
+      "minimalrente",
+      "bundesrat"
+    ],
+    "chartType": "dumbbell",
+    "sourceUrls": [
+      "https://www.admin.ch/de/newnsb/BqB41FVYi5FB"
+    ],
+    "file": "days/2027-01-02.html"
   }
 ]
